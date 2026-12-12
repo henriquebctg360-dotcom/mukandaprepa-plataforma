@@ -140,6 +140,13 @@
 /* `inline-flex` fazia do <a> um bloco atómico e a frase partia-se mal. */
 .insc-passo__corpo a { display: inline; color: var(--color-orange-texto); text-decoration: underline; }
 .insc-passo__corpo a.btn { display: inline-flex; text-decoration: none; }
+/* E a cor. A regra de cima é `.insc-passo__corpo a` (0,1,1) e vencia o
+   `color` de `.btn-primary` (0,1,0): o botão principal da página estava
+   a escrever laranja escuro sobre laranja, com contraste medido de 1,60
+   — por baixo de qualquer mínimo legível. Vinha assim desde que a
+   página foi feita. */
+.insc-passo__corpo a.btn-primary { color: #FBFBFB; }
+.insc-passo__corpo a.btn-outline { color: var(--color-orange-texto); }
 
 /* ── O pagamento ──────────────────────────────────────────────────────── */
 /* O conjunto não tem caixa própria: o cartão laranja e as duas fichas
@@ -238,7 +245,36 @@
 .insc-lista { margin: 12px 0 0; padding-left: 20px; line-height: 1.65; }
 .insc-lista li + li { margin-top: 6px; }
 
-.insc-accao { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 18px; }
+/* Os dois botões do formulário.
+
+   Mediam 163 e 360: o secundário era mais do dobro do principal, só
+   porque a etiqueta é mais comprida, e era nele que o olho pousava
+   primeiro. A cor dizia uma coisa e o tamanho dizia outra.
+
+   Agora repartem o espaço por igual — são duas vias para o mesmo fim,
+   e quem escolhe é quem tem ou não tem conta Google. O laranja fica a
+   ser a única coisa a marcar qual recomendamos.
+
+   O 260 da base é o ponto de quebra: abaixo de ~530 px de caixa os dois
+   passam a linhas separadas, cada um à largura toda, sem precisar de
+   media query. O tecto de 740 impede que estiquem com o cartão. */
+.insc-accao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 740px;
+  margin: 22px 0 18px;
+}
+
+.insc-accao .btn {
+  flex: 1 1 260px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* O principal ganha peso, agora que já não o tem pelo tamanho. */
+.insc-accao .btn-primary { box-shadow: 0 6px 16px rgba(251, 109, 29, .28); }
+.insc-accao .btn-primary:hover { box-shadow: 0 8px 20px rgba(251, 109, 29, .34); }
 
 /* Entre os 640 e os 1023 a navegação ainda mede 72; o título é que já
    não cabe a 46 numa coluna estreita. */
@@ -256,6 +292,5 @@
   .insc-barra { top: 64px; }
   .insc-pagar { grid-template-columns: 1fr; padding: 16px; }
   .insc-passo { padding: 18px; }
-  .insc-accao .btn { width: 100%; justify-content: center; }
   .insc-barra__passos { margin-left: 0; }
 }
