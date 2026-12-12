@@ -46,12 +46,6 @@ export default function ReforcoUniversitario() {
 
   return (
     <>
-      <div className="container">
-        <nav className="rf-migalhas" aria-label="Caminho">
-          <Link to="/">Início</Link> › Reforço Universitário
-        </nav>
-      </div>
-
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="rf-hero">
         <div className="container rf-hero__inner">

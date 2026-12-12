@@ -35,12 +35,6 @@ function Tabela({ cabecalho, linhas }) {
 export default function TermosReforco() {
   return (
     <>
-      <div className="container">
-        <nav className="rf-migalhas" aria-label="Caminho">
-          <Link to="/">Início</Link> › Termos e Privacidade
-        </nav>
-      </div>
-
       <section className="tr-topo">
         <div className="container">
           <span className="rf-etq">Documentos</span>

@@ -5,14 +5,6 @@
    --tinta-2 → --color-gray-mid, --linha → --color-border. */
 
 /* ── Peças partilhadas ────────────────────────────────────────────────── */
-.rf-migalhas {
-  padding: 18px 0 0;
-  font-size: 14px;
-  color: var(--color-gray-mid);
-}
-.rf-migalhas a { color: var(--color-orange-texto); }
-.rf-migalhas a:hover { text-decoration: underline; }
-
 .rf-sec { padding: 64px 0; background: #FFFFFF; }
 .rf-sec--cinza { background: var(--color-bg); }
 

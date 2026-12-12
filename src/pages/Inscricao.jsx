@@ -79,13 +79,6 @@ function Contagem() {
 export default function Inscricao() {
   return (
     <>
-      <div className="container">
-        <nav className="rf-migalhas" aria-label="Caminho">
-          <Link to="/">Início</Link> ›{' '}
-          <Link to="/reforco-universitario">Reforço Universitário</Link> › Inscrição
-        </nav>
-      </div>
-
       <section className="insc-topo">
         <div className="container">
           <span className="rf-etq">Reforço Universitário</span>
