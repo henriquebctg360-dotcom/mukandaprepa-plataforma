@@ -103,9 +103,14 @@ export default function Navbar() {
             manutenção não se anuncia na barra — a página inicial e a secção
             "Ponto de situação" explicam a situação e levam lá quem quiser
             saber mais. Quando a app mobile sair, entra aqui um botão novo
-            com as ligações às lojas. */}
-        <div className="navbar__actions">
-        </div>
+            com as ligações às lojas, dentro de um .navbar__actions — o CSS
+            dessa classe continua no Navbar.css à espera.
+
+            O <div> vazio que aqui estava saiu: no .navbar__inner, que é
+            space-between, ele contava como terceiro item e empurrava os
+            links para o meio. A barra ficava com 219 px de nada à direita
+            e o "Inscrever-me" a flutuar, em vez de encostar à margem como
+            no protótipo. */}
       </div>
     </header>
   );

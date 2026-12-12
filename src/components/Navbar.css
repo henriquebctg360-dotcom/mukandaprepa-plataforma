@@ -258,6 +258,11 @@
   font-size: 14.5px;
   font-weight: 600;
   white-space: nowrap;
+  /* 14 além dos 28 do gap = 42, uma vez e meia o espaço entre os links.
+     Com os mesmos 28 de todos lia-se como sexto item do menu; um bloco
+     laranja ao lado de texto fino precisa de mais ar à volta para ler
+     como apelo. */
+  margin-left: 14px;
 }
 .navbar__links a.navbar__inscrever:hover {
   background: var(--color-orange-texto);
@@ -269,5 +274,6 @@
      é um item de navegação, é o remate. */
   .navbar__links a.navbar__inscrever {
     margin-top: 8px;
+    margin-left: 0;
   }
 }
