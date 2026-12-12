@@ -103,9 +103,26 @@
   opacity: 0.95;
 }
 
+/* Os "valores" destes cartões não são números, são palavras —
+   "Comunidade", "No telemóvel" — e a 36 px a mais longa pede 242 px de
+   largura. Duas colunas num ecrã de 375 dão 160 cada: as palavras saíam
+   do cartão e a Missão era a única página do site com 442 px de
+   conteúdo dentro de 375.
+
+   Duas coisas, portanto. O minmax(0, 1fr) impede a coluna de crescer
+   para caber o conteúdo, que é o que 1fr sozinho faz. E abaixo dos
+   600 px passa a uma coluna, onde os 343 disponíveis chegam para a
+   palavra mais longa sem lhe baixar o corpo. */
 @media (max-width: 767px) {
   .missao-stats__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .missao-stats__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 
