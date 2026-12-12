@@ -43,7 +43,12 @@ function Copiar({ valor, rotulo }) {
   }
 
   return (
-    <button type="button" className="insc-copiar" onClick={copiar} aria-label={rotulo}>
+    <button
+      type="button"
+      className={`insc-copiar${copiado ? ' insc-copiar--feito' : ''}`}
+      onClick={copiar}
+      aria-label={rotulo}
+    >
       {copiado ? 'Copiado' : 'Copiar'}
     </button>
   );
