@@ -25,6 +25,9 @@ const Noticias = lazy(() => import('./pages/Noticias'));
 const Equipa = lazy(() => import('./pages/Equipa'));
 const ConteudoDetalhe = lazy(() => import('./pages/ConteudoDetalhe'));
 const EntrarNaApp = lazy(() => import('./pages/EntrarNaApp'));
+const ReforcoUniversitario = lazy(() => import('./pages/ReforcoUniversitario'));
+const Inscricao = lazy(() => import('./pages/Inscricao'));
+const TermosReforco = lazy(() => import('./pages/TermosReforco'));
 
 // Enquanto a página não chega. Em segundos de ligação lenta é isto que se vê,
 // por isso ocupa a altura de um ecrã para o rodapé não saltar para cima.
@@ -69,6 +72,17 @@ export default function App() {
           <Route path="/noticias/:id" element={<ConteudoDetalhe tipo="noticia" />} />
           <Route path="/artigos/:id" element={<Navigate to="/blog" replace />} />
           <Route path="/entrar-na-app" element={<EntrarNaApp />} />
+          {/* Reforço Universitário 2027 — o produto que abre a 10 de
+              Janeiro. Veio do protótipo em HTML, que tinha tudo numa
+              página só com encaminhamento por hash. */}
+          <Route path="/reforco-universitario" element={<ReforcoUniversitario />} />
+          {/* O protótipo usava #reforco. Quem tiver o endereço antigo
+              não apanha um 404. */}
+          <Route path="/reforco" element={<Navigate to="/reforco-universitario" replace />} />
+          <Route path="/inscricao" element={<Inscricao />} />
+          <Route path="/termos-reforco" element={<TermosReforco />} />
+          {/* O protótipo usava #termos. */}
+          <Route path="/termos" element={<Navigate to="/termos-reforco" replace />} />
           <Route path="*" element={<PaginaNaoEncontrada />} />
         </Route>
       </Routes>

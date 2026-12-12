@@ -1,0 +1,224 @@
+// Reforço Universitário 2027 — conteúdos.
+//
+// Como no resto do site, nada disto está escrito dentro das páginas: para
+// publicar ou corrigir, edita-se aqui e faz-se um build novo.
+//
+// Veio do protótipo em HTML (Projetos/Reforço Universitário/
+// Prototipo-Site-Reforco), onde estas listas viviam no <script> da página.
+
+// ── A oferta ─────────────────────────────────────────────────────────────
+// Só se anuncia uma cadeira quando ela existe mesmo nesta edição. A frase
+// que diz quantas são e quantas já têm tutor é calculada a partir daqui e
+// de TUTORES — nunca se escreve um número à mão, para não ficar desactual
+// quando entrar um tutor novo.
+export const CADEIRAS_OFERTA = [
+  'Análise Matemática I', 'Análise Matemática II',
+  'Cálculo I', 'Cálculo II',
+  'Contabilidade Geral I', 'Contabilidade Geral II',
+  'Física', 'Química', 'Biologia',
+];
+
+// As que aparecem em cartão, antes da busca.
+export const DESTAQUE = [
+  'Análise Matemática I', 'Cálculo I', 'Contabilidade Geral I', 'Química',
+];
+
+// ── Os tutores ───────────────────────────────────────────────────────────
+// São estudantes mais avançados ou colaboradores com experiência de ensino,
+// não docentes universitários. Nunca lhes chamar "professores".
+//
+// Um tutor sem cadeira fica de fora das listas: o `cadeira` vazio é o que
+// faz o filtro. Marcelino Sanana está aqui à espera de cadeira e de foto.
+export const TUTORES = [
+  {
+    nome: 'Roberto Costa',
+    cadeira: 'Contabilidade Geral I',
+    quem: 'Estudante do 2.º ano de Contabilidade e Finanças · ISAF',
+    foto: '/reforco-tutor-roberto.webp',
+  },
+  {
+    nome: 'Manuel Kimbari',
+    cadeira: 'Análise Matemática I',
+    quem: 'Estudante de Economia · Faculdade de Economia da UAN',
+    foto: '/reforco-tutor-manuel.webp',
+  },
+  {
+    nome: 'Cornélio Catuca',
+    cadeira: 'Química',
+    quem: 'Técnico Superior de Agronomia pelo ISPOCA · Educador de Química há 5 anos',
+    foto: '/reforco-tutor-cornelio.webp',
+  },
+  { nome: 'Marcelino Sanana', cadeira: '', quem: '', foto: '' },
+];
+
+// Cada cadeira com os tutores que lhe pertencem.
+export const OFERTA = CADEIRAS_OFERTA.map((nome) => ({
+  nome,
+  tutores: TUTORES.filter((t) => t.cadeira === nome),
+}));
+
+// Sem acentos e em minúsculas, para "calculo" encontrar "Cálculo".
+export function achatar(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+// ── Onde abre ────────────────────────────────────────────────────────────
+export const UNIVERSIDADES = [
+  { sigla: 'UCAN', nome: 'Universidade Católica de Angola' },
+  { sigla: 'UAN', nome: 'Universidade Agostinho Neto' },
+  { sigla: 'Lusíada', nome: 'Universidade Lusíada de Angola' },
+  { sigla: 'UOR', nome: 'Universidade Óscar Ribas' },
+  { sigla: 'Piaget', nome: 'Universidade Jean Piaget de Angola' },
+  { sigla: 'INSTIC', nome: 'Instituto de Tecnologias de Informação e Comunicação' },
+  { sigla: 'ISPTEC', nome: 'Instituto Superior Politécnico de Tecnologias e Ciências' },
+];
+
+// ── Onde publicamos as resoluções ────────────────────────────────────────
+// O Instagram era o único destino no protótipo, e em Angola nem toda a
+// gente o usa: agora pergunta-se qual.
+//
+// A lista NÃO se repete aqui: vem de config/contactos.js, que já é a fonte
+// única das redes do site. O protótipo tinha o Facebook em
+// facebook.com/mukandaprepa e o site tem-no em profile.php?id=…; manter
+// duas listas era garantir que um dia divergiam.
+//
+// Reexportado para quem só trabalha no Reforço não ter de saber disso.
+export { REDES } from './contactos';
+
+// ── As resoluções em slides ──────────────────────────────────────────────
+// São os mesmos slides que vão para o Instagram, saídos de 03-Correcao de
+// cada desafio, reduzidos para 900 px de largura.
+//
+// A chave tem de ser a do desafio que está na capa do cartão. Já houve um
+// cartão a anunciar o Desafio 4 e a abrir os slides do Desafio 2.
+export const RESOLUCOES = {
+  '04': {
+    cadeira: 'Análise Matemática I',
+    assunto: 'Funções',
+    desafio: 'Desafio n.º 4',
+    tutor: 'Manuel Kimbari',
+    enunciado: 'Sendo f(x) = 3x² − 2, com x ≥ 0, qual é a inversa f⁻¹(x)?',
+    slides: 5,
+  },
+  '08': {
+    cadeira: 'Química',
+    assunto: 'Massa atómica relativa',
+    desafio: 'Desafio n.º 8',
+    tutor: 'Cornélio Catuca',
+    enunciado:
+      'O lítio existe como dois isótopos: 7,42 % de ⁶Li (6,015 u) e ' +
+      '92,58 % de ⁷Li (7,016 u). Qual é a massa atómica relativa do lítio?',
+    slides: 5,
+  },
+};
+
+// ── Os três exercícios que a página mostra ───────────────────────────────
+export const EXERCICIOS = [
+  {
+    tipo: 'video',
+    capa: '/reforco-exercicio-video-capa.webp',
+    capaAlt: 'Capa do desafio n.º 1, de Análise Matemática I: qual é a derivada de f(x) = x² ln x, com quatro opções de resposta, pelo tutor Henrique Catraio',
+    etiqueta: 'Vídeo · 1 min 45 s',
+    cadeira: 'Análise Matemática I',
+    assunto: 'Derivadas',
+    descricao: 'O tutor resolve o desafio n.º 1 passo a passo e dá a resposta final.',
+    quem: 'Henrique Catraio',
+    data: 'Qui 17/12',
+  },
+  {
+    tipo: 'slides',
+    resolucao: '04',
+    capa: '/reforco-exercicio-matematica.webp',
+    capaAlt: 'Primeiro slide do exercício de Análise Matemática I: «Vamos resolver juntos?», com o enunciado da função inversa de f(x) = 3x² − 2',
+    etiqueta: 'Carrossel',
+    cadeira: 'Análise Matemática I',
+    assunto: 'Funções',
+    descricao: 'Cinco slides com o enunciado, os passos e a resposta.',
+    quem: 'Manuel Kimbari, estudante de Economia na Faculdade de Economia da UAN',
+    data: 'Sex 18/12',
+  },
+  {
+    tipo: 'slides',
+    resolucao: '08',
+    capa: '/reforco-exercicio-quimica.webp',
+    capaAlt: 'Primeiro slide do exercício de Química: «Vamos resolver juntos?», sobre massa atómica relativa',
+    etiqueta: 'Carrossel',
+    cadeira: 'Química',
+    assunto: 'Massa atómica relativa',
+    descricao: 'Cinco slides com o enunciado, os passos e a resposta.',
+    quem: 'Cornélio Catuca, Técnico Superior de Agronomia pelo ISPOCA',
+    data: 'Seg 21/12',
+  },
+];
+
+// ── Da inscrição à primeira aula ─────────────────────────────────────────
+export const PASSOS = [
+  {
+    n: '01',
+    titulo: 'Paga a cadeira',
+    texto: 'Transferência para o nosso IBAN ou por Multicaixa Express: 7.000 Kz por cadeira.',
+    ligacao: { para: '/inscricao', texto: 'O IBAN está na página de inscrição' },
+    fim: ', com o botão para copiar.',
+  },
+  {
+    n: '02',
+    titulo: 'Faz a inscrição no site',
+    texto: 'Preenche os teus dados e envia o comprovativo da transferência.',
+  },
+  {
+    n: '03',
+    titulo: 'Recebe a confirmação',
+    texto: 'Confirmado o pagamento, recebes um email e entras no grupo da tua turma.',
+  },
+  {
+    n: '04',
+    titulo: 'Assiste às aulas',
+    texto: 'Recebes o horário, o nome do tutor e o link do Google Meet.',
+  },
+];
+
+// ── Perguntas frequentes ─────────────────────────────────────────────────
+// As duas primeiras abrem sozinhas: o preço e a data são o que todos vêm
+// perguntar, e numa gaveta fechada ficavam no ecrã 10 de 11.
+export const PERGUNTAS = [
+  {
+    aberta: true,
+    pergunta: 'Quanto custa o Reforço Universitário?',
+    resposta: [
+      '7.000 Kz por cadeira. Cada inscrição é para uma cadeira, com a sua transferência: se queres reforço em duas, fazes duas transferências de 7.000 Kz e preenches o formulário duas vezes.',
+    ],
+  },
+  {
+    aberta: true,
+    pergunta: 'Quando começam as aulas?',
+    resposta: [
+      'A 10 de Janeiro de 2027, durante três semanas, com três aulas por semana às 21h (hora de Angola), antes dos exames do 1.º semestre.',
+    ],
+  },
+  {
+    pergunta: 'Quem pode inscrever-se?',
+    resposta: [
+      'Quem tiver cadeiras do 1.º ano por fazer: os caloiros e também os estudantes de anos seguintes que ainda arrastem uma cadeira do 1.º ano. As turmas são formadas por cadeira, não por ano.',
+      'Da UCAN, UAN, Universidade Lusíada, Universidade Óscar Ribas, Universidade Jean Piaget de Angola, INSTIC, ISPTEC e de outras universidades.',
+    ],
+  },
+  {
+    pergunta: 'Quem dá as aulas?',
+    resposta: [
+      'Tutores: estudantes mais avançados ou colaboradores com experiência de ensino, que conhecem a cadeira e o tipo de provas que vais ter. Não são docentes universitários. São escolhidos pela MUKANDA PREPA e formados por nós antes do arranque, e acompanhamos as aulas para dar suporte.',
+      'As aulas são online: o teu tutor é o da cadeira, não o da tua universidade.',
+    ],
+  },
+  {
+    pergunta: 'Como pago?',
+    resposta: [
+      'Por transferência para o nosso IBAN ou por Multicaixa Express. Para a transferência chegar no mesmo dia, paga a partir de uma conta do mesmo banco que o IBAN.',
+    ],
+  },
+  {
+    pergunta: 'Quando entro no grupo do WhatsApp?',
+    resposta: [
+      'Depois de confirmarmos o pagamento. Recebes o convite por email, com o horário e o link do Google Meet.',
+    ],
+  },
+];

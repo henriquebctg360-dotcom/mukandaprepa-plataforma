@@ -1,0 +1,30 @@
+/* A faixa do Reforço Universitário, no topo de todas as páginas.
+   É uma imagem desenhada pela direcção (Faixa-Horizontal-Site, na pasta do
+   projecto), e não HTML: o desenho tem gradiente, chips e um botão que não
+   vale a pena reproduzir em CSS quando a imagem já existe e é leve.
+
+   A faixa inteira é uma ligação porque a imagem desenha um "INSCREVE-TE"
+   que de outro modo não levava a lado nenhum. */
+.faixa-reforco {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  background: var(--color-orange);
+}
+
+/* O aspect-ratio tem de ser dito: sem ele, enquanto a imagem não carrega a
+   página salta para cima quando ela chega. */
+.faixa-reforco img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 18 / 1;
+}
+
+.faixa-reforco:hover { opacity: .95; }
+
+/* Até 760 px entra a versão de duas linhas, 375x104. A de 18:1 num ecrã de
+   375 px daria 21 px de altura e o texto ficaria com 7 px — ilegível. */
+@media (max-width: 760px) {
+  .faixa-reforco img { aspect-ratio: 750 / 208; }
+}

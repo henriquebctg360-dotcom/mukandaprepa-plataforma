@@ -85,6 +85,24 @@ export const META_PAGINAS = {
     descricao: 'Fala connosco pelo WhatsApp ou por e-mail, e entra na Comunidade MUKANDA. Estamos em Luanda e respondemos todos os dias.',
   },
 
+  // Reforço Universitário 2027. O título começa pelo que a pessoa
+  // escreve na pesquisa — ninguém procura "MUKANDA PREPA" para encontrar
+  // explicações de Cálculo I.
+  '/reforco-universitario': {
+    titulo: 'Reforço Universitário 2027 · cadeiras do 1.º ano · MUKANDA PREPA',
+    descricao: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, antes dos exames do 1.º semestre. Online no Google Meet, em grupo. 7.000 Kz por cadeira, a começar a 10 de Janeiro.',
+  },
+
+  '/inscricao': {
+    titulo: 'Inscrição no Reforço Universitário 2027 · MUKANDA PREPA',
+    descricao: 'Inscreve-te no Reforço Universitário: 7.000 Kz por cadeira, pagamento por IBAN ou Multicaixa Express. As aulas começam a 10 de Janeiro de 2027.',
+  },
+
+  '/termos-reforco': {
+    titulo: 'Termos e Política de Privacidade do Reforço Universitário · MUKANDA PREPA',
+    descricao: 'As condições de inscrição no Reforço Universitário 2027 e o tratamento dos dados pessoais, ao abrigo da Lei 22/11 da República de Angola.',
+  },
+
   '/entrar-na-app': {
     titulo: 'A app está em manutenção · MUKANDA PREPA',
     descricao: 'A app web da MUKANDA PREPA está em manutenção enquanto preparamos a próxima fase. As maratonas e as aulas online retomam brevemente.',

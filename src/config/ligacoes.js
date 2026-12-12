@@ -14,6 +14,50 @@
 //     institucional por decisão da equipa SI (ESP-44).
 
 export const LIGACOES = {
+  '/reforco-universitario': [
+    {
+      para: '/inscricao',
+      nome: 'Inscrição no Reforço',
+      resumo: 'O IBAN, o Multicaixa Express e o formulário de inscrição.',
+    },
+    {
+      para: '/recursos',
+      nome: 'Recursos gratuitos',
+      resumo: 'Exames passados e material de estudo, sem conta nem registo.',
+    },
+    {
+      para: '/contactos',
+      nome: 'Falar connosco',
+      resumo: 'WhatsApp e e-mail, e a Comunidade MUKANDA.',
+    },
+  ],
+
+  '/inscricao': [
+    {
+      para: '/reforco-universitario',
+      nome: 'Reforço Universitário 2027',
+      resumo: 'As cadeiras, os tutores e como as aulas funcionam.',
+    },
+    {
+      para: '/termos-reforco',
+      nome: 'Termos e Privacidade',
+      resumo: 'O que combinamos contigo e o que fazemos com os teus dados.',
+    },
+  ],
+
+  '/termos-reforco': [
+    {
+      para: '/inscricao',
+      nome: 'Inscrição no Reforço',
+      resumo: 'Pagar, preencher o formulário e enviar o comprovativo.',
+    },
+    {
+      para: '/contactos',
+      nome: 'Falar connosco',
+      resumo: 'Qualquer dúvida sobre os teus dados trata-se por aqui.',
+    },
+  ],
+
   '/maratonas': [
     {
       para: '/aulas-online',

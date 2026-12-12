@@ -1,0 +1,139 @@
+/* Termos e Política de Privacidade do Reforço Universitário. */
+@import './ReforcoUniversitario.css';
+
+.tr-topo { padding: 32px 0 44px; background: #FFFFFF; }
+.tr-topo h1 { margin: 10px 0 0; font-size: 32px; line-height: 1.2; }
+
+.tr-entrada {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-gray-mid);
+}
+
+.tr-versao { margin: 18px 0 0; font-size: 13px; color: var(--color-gray-mid); }
+
+/* O que ainda depende de uma decisão por tomar. Fica marcado em vez de
+   passar por texto fechado: num documento legal, "a anunciar" escrito a
+   direito lê-se como se já estivesse decidido. */
+.por-anunciar {
+  background: #FFF1E3;
+  color: var(--color-orange-texto);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-weight: 600;
+}
+
+/* 65 a 75 caracteres por linha. Acima disso o olho perde a linha ao
+   voltar à esquerda, e são 25 pontos a ler. */
+.tr-medida { max-width: 860px; }
+
+.tr-chaves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.tr-chaves li {
+  position: relative;
+  padding: 12px 16px 12px 42px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  line-height: 1.5;
+}
+
+.tr-chaves li::before {
+  content: '✓';
+  position: absolute;
+  left: 16px;
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+.tr-aviso {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: var(--radius-card);
+  border-left: 3px solid var(--color-blue);
+  background: #F2F5FF;
+}
+
+.tr-aviso b { display: block; margin-bottom: 8px; }
+.tr-aviso p { margin: 0 0 10px; line-height: 1.6; font-size: 15px; }
+.tr-aviso p:last-child { margin-bottom: 0; }
+
+.tr-indice {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.tr-indice b { display: block; margin-bottom: 12px; }
+
+.tr-indice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 32px;
+  font-size: 15px;
+}
+
+.tr-indice li { break-inside: avoid; padding: 3px 0; }
+.tr-indice a { color: var(--color-dark); }
+.tr-indice a:hover { color: var(--color-orange-texto); text-decoration: underline; }
+
+.tr-parte {
+  margin: 44px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-orange);
+  font-size: 22px;
+}
+
+/* O ponto é alvo de uma ligação do índice: sem isto o título ficava
+   escondido por baixo da navegação pegajosa. */
+.tr-ponto { scroll-margin-top: 90px; padding-top: 28px; }
+.tr-ponto h3 { font-size: 19px; margin: 0 0 12px; }
+.tr-ponto p { margin: 0 0 12px; line-height: 1.7; }
+.tr-ponto ul, .tr-ponto ol { margin: 0 0 12px; padding-left: 22px; line-height: 1.7; }
+.tr-ponto li { margin-bottom: 5px; }
+.tr-ponto a { color: var(--color-orange-texto); text-decoration: underline; }
+
+/* ── As tabelas ───────────────────────────────────────────────────────
+   O envelope rola na horizontal: num telemóvel uma tabela de três
+   colunas não encolhe sem partir as palavras ao meio. */
+.tr-tabela-env { overflow-x: auto; margin: 0 0 16px; }
+
+.tr-tabela {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: #FFFFFF;
+}
+
+.tr-tabela th, .tr-tabela td {
+  border: 1px solid var(--color-border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.tr-tabela thead th { background: var(--color-bg); font-size: 13px; }
+.tr-tabela tbody th { font-weight: 600; }
+.tr-tabela td p { margin: 0; }
+
+.tr-fim { margin-top: 40px; }
+
+@media (max-width: 640px) {
+  .tr-topo h1 { font-size: 26px; }
+  .tr-indice ol { columns: 1; }
+  .tr-indice { padding: 16px 18px; }
+}

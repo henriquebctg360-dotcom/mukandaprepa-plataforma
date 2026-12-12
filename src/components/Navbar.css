@@ -229,3 +229,12 @@
   align-items: center;
   gap: 6px;
 }
+
+/* O Reforço Universitário na barra: é o produto que está a abrir, e um
+   link igual aos outros perdia-se entre o Sobre e o Blog. Sublinhado em
+   vez de botão — um botão na barra competia com o "Inscrever-me" da
+   página, e são dois apelos diferentes. */
+.navbar__destaque {
+  color: var(--color-orange-texto) !important;
+  font-weight: 600;
+}

@@ -1,0 +1,111 @@
+/* Hero do Reforço Universitário 2027, na página inicial.
+   Veio do protótipo (Prototipo-Site-Reforco). Usa os tokens do site —
+   as cores e as fontes são as mesmas nos dois, por isso não houve nada a
+   converter: --laranja era --color-orange, --tinta era --color-dark. */
+
+.hero-reforco {
+  background: #FFFFFF;
+  padding: 56px 0;
+}
+
+.hero-reforco__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-reforco__selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-orange-texto);
+}
+
+.hero-reforco__selo-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
+.hero-reforco h1 {
+  margin: 24px 0 0;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+.hero-reforco__entrada {
+  margin: 20px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-gray-mid);
+}
+
+.hero-reforco__entrada b { color: var(--color-dark); }
+
+/* A margem de baixo é precisa: os botões não trazem margem nenhuma, e sem
+   ela a linha de factos ficava colada a eles. Ficou nos 40 do vão de cima —
+   com 24 ainda encostava, porque os botões são altos. */
+.hero-reforco__factos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 40px;
+  font-size: 20px;
+  color: var(--color-orange-texto);
+  font-weight: 600;
+}
+
+.hero-reforco__sep { color: #C9C8C2; }
+
+.hero-reforco__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* O banner clica inteiro para a inscrição: a imagem desenha um botão
+   "INSCREVE-TE" que de outro modo não levava a lado nenhum. */
+.hero-reforco__imagem {
+  display: block;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.hero-reforco__imagem:hover { opacity: .94; }
+
+/* O aspect-ratio tem de ser dito, ou a página salta enquanto a imagem não
+   chega. A horizontal é 2000x1500; aos 760 px entra a quadrada. */
+.hero-reforco__imagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg);
+}
+
+@media (max-width: 900px) {
+  .hero-reforco__inner { grid-template-columns: 1fr; gap: 28px; }
+  .hero-reforco h1 { font-size: 28px; }
+}
+
+@media (max-width: 760px) {
+  .hero-reforco__imagem img { aspect-ratio: 1 / 1; }
+}
+
+/* O ponto · entre os dois factos ficava pendurado no fim da primeira linha. */
+@media (max-width: 560px) {
+  .hero-reforco { padding: 36px 0; }
+  .hero-reforco__factos { display: block; }
+  .hero-reforco__factos b { display: block; }
+  .hero-reforco__sep { display: none; }
+  .hero-reforco__botoes .btn { width: 100%; justify-content: center; }
+}

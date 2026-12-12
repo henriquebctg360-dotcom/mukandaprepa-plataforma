@@ -1,4 +1,5 @@
-import Hero from '../components/Hero';
+import HeroReforco from '../components/hero/HeroReforco';
+import { NumerosEdicao } from '../components/Edicao2026';
 import {
   SobreNosHome,
   SituacaoHome,
@@ -22,7 +23,17 @@ import {
 export default function Homepage() {
   return (
     <>
-      <Hero />
+      {/* A hero passou a ser o Reforço Universitário 2027: as inscrições
+          estão abertas e as aulas começam a 10 de Janeiro. A anterior,
+          <Hero /> → HeroNumeros, contava a fase gratuita de 2026 no
+          passado; continua no projecto, em components/hero/. */}
+      <HeroReforco />
+      {/* Os números de 2026 não se perdem com a troca: vêm aqui, no mesmo
+          componente que as páginas Maratonas e Aulas Online já usam. */}
+      <NumerosEdicao
+        titulo="O que fizemos na edição 2026"
+        chaves={['estudantes', 'maratonas', 'participacoes', 'aulas']}
+      />
       <SobreNosHome />
       <SituacaoHome />
       <NoticiasHome />
