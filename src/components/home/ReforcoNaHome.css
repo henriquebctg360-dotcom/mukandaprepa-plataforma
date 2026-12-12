@@ -1,0 +1,152 @@
+/* As peças do Reforço Universitário na página inicial.
+   Os nomes das cores vêm do protótipo: --laranja → --color-orange,
+   --laranja-txt → --color-orange-texto, --tinta-2 → --color-gray-mid. */
+
+.rh-sec { padding: 64px 0; background: #FFFFFF; }
+.rh-sec--cinza { background: var(--color-bg); }
+
+.rh-etq {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-orange-texto);
+  margin-bottom: 10px;
+}
+
+.rh-cabeca h2 { font-size: 28px; line-height: 1.22; margin: 0; }
+.rh-cabeca--larga { max-width: 620px; margin-bottom: 32px; }
+
+.rh-apoio { color: var(--color-gray-mid); line-height: 1.6; margin: 12px 0 0; }
+.rh-mini { font-size: 13px; color: var(--color-gray-mid); margin: 16px 0 0; max-width: 620px; line-height: 1.6; }
+
+/* ── Porquê ───────────────────────────────────────────────────────────
+   A coluna da esquerda fica presa enquanto as quatro razões passam. */
+.rh-duas {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.rh-duas > .rh-cabeca { position: sticky; top: 96px; }
+
+.rh-vistos { display: grid; gap: 24px; }
+
+.rh-visto {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.rh-visto > i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFF1E3;
+  border: 1px solid #FFE1CF;
+  color: var(--color-orange-texto);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.rh-visto h3 { font-size: 17px; margin: 0 0 2px; }
+.rh-visto .rh-apoio { margin-top: 0; }
+
+/* ── Os tutores ───────────────────────────────────────────────────── */
+.rh-tutores {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.rh-tutor { margin: 0; }
+
+/* `object-position: 50% 18%` porque um enquadramento centrado corta a
+   testa nos retratos verticais. */
+.rh-tutor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: var(--radius-card);
+  margin-bottom: 10px;
+  background: #FFFFFF;
+}
+
+.rh-tutor figcaption { display: grid; gap: 1px; }
+.rh-tutor figcaption b { font-size: 17px; }
+.rh-tutor__cadeira { font: 600 15px var(--font-title); color: var(--color-orange-texto); }
+.rh-tutor__quem { font-size: 13px; color: var(--color-gray-mid); line-height: 1.5; }
+
+.rh-depois { margin: 28px 0 0; }
+
+/* ── A contagem ───────────────────────────────────────────────────── */
+.rh-remate { padding: 56px 0; background: #FFF8F3; }
+
+.rh-remate__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.rh-remate h2 { margin: 0 0 6px; font-size: 28px; }
+.rh-remate .rh-apoio { margin: 0 auto; max-width: 48em; }
+
+.rh-conta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.rh-conta__peca {
+  background: #FFFFFF;
+  border: 1px solid #FFE1CF;
+  border-radius: 14px;
+  padding: 14px 18px;
+  min-width: 96px;
+  box-shadow: rgba(251, 109, 29, .08) 0 6px 20px;
+}
+
+/* `tabular-nums` para o número não dar um salto quando 9 passa a 10. */
+.rh-conta__peca strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-orange-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.rh-conta__peca span { display: block; font-size: 13px; color: var(--color-gray-mid); margin-top: 4px; }
+
+.rh-conta__ja {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-orange-texto);
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .rh-duas { grid-template-columns: 1fr; gap: 28px; }
+  .rh-duas > .rh-cabeca { position: static; }
+}
+
+@media (max-width: 640px) {
+  .rh-sec { padding: 44px 0; }
+  .rh-cabeca h2, .rh-remate h2 { font-size: 24px; }
+  .rh-tutores { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px; }
+  .rh-conta__peca { min-width: 84px; padding: 12px 14px; }
+  .rh-conta__peca strong { font-size: 28px; }
+  .rh-depois .btn { width: 100%; justify-content: center; }
+}

@@ -1,8 +1,12 @@
 import HeroReforco from '../components/hero/HeroReforco';
 import { NumerosEdicao } from '../components/Edicao2026';
 import {
+  PorqueReforcoHome,
+  TutoresHome,
+  ContagemHome,
+} from '../components/home/ReforcoNaHome';
+import {
   SobreNosHome,
-  SituacaoHome,
   NoticiasHome,
   RecursosHome,
   TestemunhosHome,
@@ -20,6 +24,24 @@ import {
 //   - CtaFinal "Começa hoje, é grátis!" (substituído por ComunidadeHome)
 //   - ParceirosHome (ESP-14: ainda não há parceiros)
 //   - ArtigosHome (ESP-19: os professores ainda não escreveram os artigos)
+//
+// Dez/2026 — a inicial passa a anunciar o Reforço Universitário 2027,
+// sem deixar de ser a inicial da empresa.
+//
+// Os anúncios apontam directamente para /reforco-universitario, por isso
+// esta página não precisa de fechar a inscrição: recebe quem vem de uma
+// pesquisa, da edição de 2026 ou do passa-palavra, e tem de responder a
+// duas perguntas por ordem — "o que está a abrir?" e "posso confiar
+// nestes?". Daí a ordem: o Reforço primeiro (herói, porquê, tutores),
+// a prova da casa a seguir (números de 2026, quem somos, notícias,
+// recursos, testemunhos), e a contagem no fim, quando já há motivo para
+// agir.
+//
+// Saiu a SituacaoHome, "O que está a acontecer na MUKANDA PREPA": era
+// um aviso de que a app web está em manutenção. Ao lado de "inscreve-te,
+// 7.000 Kz" dizia ao mesmo tempo "estamos parados" e "paga agora". O
+// componente fica no projecto e a página /entrar-na-app continua a
+// explicar a manutenção a quem a procura.
 export default function Homepage() {
   return (
     <>
@@ -28,14 +50,18 @@ export default function Homepage() {
           <Hero /> → HeroNumeros, contava a fase gratuita de 2026 no
           passado; continua no projecto, em components/hero/. */}
       <HeroReforco />
+      <PorqueReforcoHome />
+      <TutoresHome />
+
       {/* Os números de 2026 não se perdem com a troca: vêm aqui, no mesmo
-          componente que as páginas Maratonas e Aulas Online já usam. */}
+          componente que as páginas Maratonas e Aulas Online já usam. E
+          caem bem neste sítio — são a primeira prova de que a casa já fez
+          alguma coisa, logo a seguir à promessa. */}
       <NumerosEdicao
         titulo="O que fizemos na edição 2026"
         chaves={['estudantes', 'maratonas', 'participacoes', 'aulas']}
       />
       <SobreNosHome />
-      <SituacaoHome />
       <NoticiasHome />
 
       {/* ESP-19: a secção dos artigos saiu — os professores ainda não os escreveram. */}
@@ -51,6 +77,7 @@ export default function Homepage() {
 
       <PerguntasHome />
       <ComunidadeHome />
+      <ContagemHome />
     </>
   );
 }

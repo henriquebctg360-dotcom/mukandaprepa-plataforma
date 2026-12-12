@@ -264,18 +264,25 @@ export function TestemunhosHome() {
 // frequentes (grelha de logótipos + convite para a página Contactos).
 
 // ── 8. Perguntas frequentes ──────────────────────────────────────────────
+// Dez/2026 — as duas primeiras passaram a ser do Reforço. Eram sobre a
+// app em manutenção, e esta página abre agora com "7.000 Kz por
+// cadeira, inscreve-te": a primeira pergunta de quem chega deixou de ser
+// "a app funciona?".
+//
+// A terceira dizia "as condições da próxima fase serão anunciadas aqui
+// no site" — já foram, estão no topó desta página, com preço e data.
 const PERGUNTAS = [
   {
-    p: 'A app MUKANDA PREPA está disponível?',
-    r: 'A app web está temporariamente em manutenção, enquanto preparamos a app mobile. As maratonas e as aulas online retomam brevemente.',
+    p: 'O que é o Reforço Universitário?',
+    r: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, antes dos exames do 1.º semestre. Aulas online no Google Meet, em turmas pequenas, a 7.000 Kz por cadeira. Começa a 10 de Janeiro de 2027.',
   },
   {
-    p: 'Quando voltam as maratonas e as aulas online?',
-    r: 'A data ainda não foi anunciada. Vamos anunciá-la primeiro na MUKANDA Community e nas nossas redes sociais.',
+    p: 'Como me inscrevo no Reforço?',
+    r: 'Pagas a cadeira por transferência ou Multicaixa Express, preenches o formulário e envias o comprovativo. O IBAN e os dois formulários estão na página de inscrição.',
   },
   {
-    p: 'A MUKANDA PREPA é gratuita?',
-    r: `Na fase gratuita de 2026 (${PERIODO_FASE_GRATUITA}) as maratonas e as aulas online foram totalmente gratuitas. As condições da próxima fase serão anunciadas aqui no site.`,
+    p: 'E as maratonas e as aulas online de 2026?',
+    r: `Na fase gratuita de 2026 (${PERIODO_FASE_GRATUITA}) as maratonas e as aulas online foram totalmente gratuitas. A app web está em manutenção enquanto preparamos a app mobile, e anunciamos o regresso primeiro na MUKANDA Community e nas redes sociais.`,
   },
   {
     p: 'O que muda com a app mobile?',
@@ -303,7 +310,7 @@ export function PerguntasHome() {
         <Cabecalho
           rotulo="Perguntas frequentes"
           titulo="Tens dúvidas? Começa por aqui"
-          texto="As perguntas que mais recebemos desde que a app entrou em manutenção."
+          texto="As perguntas que mais recebemos sobre o Reforço e sobre a MUKANDA PREPA."
         
         />
         <div className="home-faq__lista">
