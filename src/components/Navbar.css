@@ -238,3 +238,36 @@
   color: var(--color-orange-texto) !important;
   font-weight: 600;
 }
+
+/* O "Inscrever-me" da barra. O selector leva o `a` porque `.navbar__links a`
+   (0,1,1) impõe background:none, corpo 14 e peso 500 a tudo o que é link
+   dentro do menu, e ganhava a `.btn-primary` (0,1,0) — o botão saía
+   transparente. As medidas são as do protótipo: 44 px de altura (contra os
+   52 do botão normal) para caber numa barra de 72, e corpo de 14,5 px para
+   não ficar maior do que os links ao lado. */
+.navbar__links a.navbar__inscrever {
+  /* flex, e não o inline-block de .btn: com inline-block o min-height
+     não centra o texto, e o justify-content do painel não pegava. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-orange);
+  color: #FBFBFB;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navbar__links a.navbar__inscrever:hover {
+  background: var(--color-orange-texto);
+  color: #FBFBFB;
+}
+
+@media (max-width: 1023px) {
+  /* Dentro do painel ocupa a largura toda, por baixo dos links: ali já não
+     é um item de navegação, é o remate. */
+  .navbar__links a.navbar__inscrever {
+    margin-top: 8px;
+  }
+}

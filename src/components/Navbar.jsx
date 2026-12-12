@@ -88,6 +88,15 @@ export default function Navbar() {
           </div>
 
           <Link to="/contactos">Contactos</Link>
+
+          {/* O botão fica DENTRO do menu, como no protótipo, e não em
+              .navbar__actions: abaixo de 1023 px as acções escondem-se e
+              os links viram painel, por isso é aqui que ele acompanha a
+              navegação no telemóvel. À vista na barra também não fazia
+              falta — a faixa laranja no topo já tem o mesmo apelo. */}
+          <Link to="/inscricao" className="btn btn-primary navbar__inscrever">
+            Inscrever-me
+          </Link>
         </nav>
 
         {/* ESP-21: saiu o botão "Entrar na app". Enquanto a app estiver em
