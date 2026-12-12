@@ -113,23 +113,30 @@ export default function ReforcoUniversitario() {
             </p>
           </div>
 
+          {/* O cartão é um botão: abre a ficha de quem dá a cadeira. A
+              credencial do tutor não cabe aqui sem desalinhar os quatro
+              cartões — é por isso que vai para a janela. */}
           <div className="rf-destaque">
             {destaque.map((c) => (
-              <article className="rf-cadeira" key={c.nome}>
-                <h3>{c.nome}</h3>
+              <button
+                type="button"
+                className="rf-cadeira"
+                key={c.nome}
+                onClick={() => setJanela({ tipo: 'cadeira', nome: c.nome })}
+              >
+                <b>{c.nome}</b>
                 {c.tutores.length > 0 ? (
-                  <p className="rf-apoio rf-peq">
-                    Tutor: <b>{c.tutores[0].nome}</b><br />
-                    {c.tutores[0].quem}
-                  </p>
+                  <span className="rf-cadeira__quem">{c.tutores[0].nome}</span>
                 ) : (
-                  <p className="rf-apoio rf-peq">Tutor a confirmar.</p>
+                  <span className="rf-cadeira__quem por-anunciar">tutor a anunciar</span>
                 )}
-                <Link to="/inscricao" className="rf-cadeira__link">Inscrever-me nesta cadeira →</Link>
-              </article>
+                <span className="rf-cadeira__ver">Ver quem dá →</span>
+              </button>
             ))}
           </div>
 
+          {/* A lista começa vazia. As nove de uma vez são uma parede que
+              ninguém lê; quem procura uma cadeira escreve o nome dela. */}
           <div className="rf-busca">
             <label htmlFor="busca-cadeira">Procura a tua cadeira</label>
             <input
@@ -141,23 +148,31 @@ export default function ReforcoUniversitario() {
               autoComplete="off"
               spellCheck="false"
             />
-            <p className="rf-apoio rf-peq" aria-live="polite">
-              {encontradas.length === OFERTA.length
-                ? `${OFERTA.length} cadeiras nesta edição`
-                : `${encontradas.length} de ${OFERTA.length} cadeiras`}
-            </p>
 
-            {encontradas.length > 0 ? (
-              <ul className="rf-lista">
+            {busca.trim() === '' && (
+              <p className="rf-apoio rf-peq">
+                São {OFERTA.length} cadeiras nesta edição. Escreve o nome para
+                veres quem a dá.
+              </p>
+            )}
+
+            {busca.trim() !== '' && encontradas.length > 0 && (
+              <ul className="rf-lista" aria-live="polite">
                 {encontradas.map((c) => (
                   <li key={c.nome}>
-                    <b>{c.nome}</b>
-                    <span>{c.tutores.length ? c.tutores[0].nome : 'tutor a confirmar'}</span>
+                    <button type="button" onClick={() => setJanela({ tipo: 'cadeira', nome: c.nome })}>
+                      <b>{c.nome}</b>
+                      <span className={c.tutores.length ? '' : 'por-anunciar'}>
+                        {c.tutores.length ? c.tutores[0].nome : 'tutor a anunciar'}
+                      </span>
+                    </button>
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="rf-apoio">
+            )}
+
+            {busca.trim() !== '' && encontradas.length === 0 && (
+              <p className="rf-apoio" aria-live="polite">
                 Não temos essa cadeira nesta edição.{' '}
                 <a href={whatsappCom(WA_OUTRA_CADEIRA)} target="_blank" rel="noreferrer">
                   Diz-nos qual é no WhatsApp
@@ -377,6 +392,63 @@ export default function ReforcoUniversitario() {
           O teu navegador não mostra vídeo.{' '}
           <a href="/videos/reforco-desafio-1-resolvido.mp4">Descarregar o vídeo</a>.
         </video>
+      </Janela>
+
+      {/* Quem dá a cadeira: o retrato, o nome e a credencial. */}
+      <Janela
+        aberta={janela?.tipo === 'cadeira'}
+        etiqueta="Cadeira"
+        titulo={janela?.tipo === 'cadeira' ? janela.nome : ''}
+        aoFechar={fechar}
+      >
+        {janela?.tipo === 'cadeira' && (() => {
+          const c = OFERTA.find((x) => x.nome === janela.nome);
+          return (
+            <>
+              <p className="rf-apoio">
+                {c.tutores.length ? 'Quem dá esta cadeira:' : 'Ainda estamos a fechar o nome de quem dá esta cadeira.'}
+              </p>
+              {c.tutores.length > 0 && (
+                <div className="rf-tutores">
+                  {c.tutores.map((t) => (
+                    <figure className="rf-tutor" key={t.nome}>
+                      <img
+                        src={t.foto}
+                        width="600"
+                        height="600"
+                        loading="eager"
+                        decoding="async"
+                        alt={`Retrato de ${t.nome}`}
+                      />
+                      <figcaption>
+                        <b>{t.nome}</b>
+                        <span className="rf-tutor__cadeira">{t.cadeira}</span>
+                        <span className="rf-tutor__quem">{t.quem}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+              <p className="rf-mini">
+                As aulas são online, em Google Meet, em turmas pequenas.
+                7.000 Kz por cadeira.
+              </p>
+              <div className="rf-janela__accoes">
+                <Link to="/inscricao" className="btn btn-primary" onClick={fechar}>
+                  Inscrever-me nesta cadeira
+                </Link>
+                <a
+                  className="btn btn-outline"
+                  href={whatsappCom(`Olá, quero saber mais sobre o Reforço em ${janela.nome}`)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Perguntar no WhatsApp
+                </a>
+              </div>
+            </>
+          );
+        })()}
       </Janela>
 
       <Janela
