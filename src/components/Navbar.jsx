@@ -60,7 +60,7 @@ export default function Navbar() {
         </button>
 
         <nav className={`navbar__links${menuAberto ? ' navbar__links--aberto' : ''}`}>
-          <Link to="/">Home</Link>
+          <Link to="/">Início</Link>
           {/* É o produto que está a abrir — fica em segundo, antes do
               Sobre, e não escondido num submenu. Sai da barra quando a
               edição 2027 fechar. */}

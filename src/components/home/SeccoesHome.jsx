@@ -130,7 +130,7 @@ export function SituacaoHome() {
 }
 
 // ── 3. Notícias ──────────────────────────────────────────────────────────
-export function NoticiasHome() {
+export function NoticiasHomeAntiga() {
   const noticias = publicados('noticia').slice(0, 3);
   return (
     <section className="home-secao home-noticias">
@@ -203,7 +203,7 @@ export function RecursosHome() {
       <div className="container">
         <Cabecalho
           rotulo="Recursos gratuitos"
-          titulo="Continua a estudar enquanto preparamos a nova app"
+          titulo="Exames passados e materiais, sempre à mão"
           texto="Exames passados, materiais e livros reunidos pela equipa pedagógica, sempre disponíveis."
           link={{ href: '/recursos', label: 'Ver recursos' }}
         />
@@ -229,7 +229,7 @@ function inicial(nome) {
   return nome.trim()[0].toUpperCase();
 }
 
-export function TestemunhosHome() {
+export function TestemunhosHomeAntiga() {
   return (
     <section className="home-secao home-testemunhos">
       <div className="container">
@@ -271,34 +271,51 @@ export function TestemunhosHome() {
 //
 // A terceira dizia "as condições da próxima fase serão anunciadas aqui
 // no site" — já foram, estão no topó desta página, com preço e data.
+// Dez/2026 — as sete foram reescritas de ponta a ponta.
+//
+// Eram todas sobre a app em manutenção, escritas quando era esse o
+// assunto do site. Esta página abre agora com "7.000 Kz por cadeira,
+// inscreve-te", e a primeira pergunta de quem chega deixou de ser "a app
+// funciona?". Uma delas chegava a contradizer a página: dizia que as
+// condições da próxima fase seriam anunciadas, quando estão no topó,
+// com preço e data.
+//
+// A ordem é a das perguntas que uma pessoa faz, e não a da importância
+// que nós lhes damos: o que é, se serve para mim, quanto custa, quem
+// dá. Só depois a história de 2026.
+//
+// As respostas não inventam nada: saem de config/reforco.js e dos
+// Termos. Quem dá as aulas são TUTORES — estudantes mais avançados ou
+// colaboradores com experiência de ensino. Nunca "professores da tua
+// universidade": não o são, e os Termos dizem o contrário.
 const PERGUNTAS = [
   {
     p: 'O que é o Reforço Universitário?',
-    r: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, antes dos exames do 1.º semestre. Aulas online no Google Meet, em turmas pequenas, a 7.000 Kz por cadeira. Começa a 10 de Janeiro de 2027.',
+    r: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, nas semanas antes dos exames do 1.º semestre. São três aulas por semana, às 21h de Angola, online no Google Meet e em turmas pequenas. Começa a 10 de Janeiro de 2027.',
   },
   {
-    p: 'Como me inscrevo no Reforço?',
-    r: 'Pagas a cadeira por transferência ou Multicaixa Express, preenches o formulário e envias o comprovativo. O IBAN e os dois formulários estão na página de inscrição.',
+    p: 'Quem se pode inscrever?',
+    r: 'Quem tiver cadeiras do 1.º ano por fazer: os caloiros e também os estudantes de anos seguintes que ainda arrastem uma cadeira do 1.º ano. As turmas são formadas por cadeira, não por ano nem por universidade.',
+  },
+  {
+    p: 'Quanto custa e como se paga?',
+    r: 'São 7.000 Kz por cadeira, por transferência para o nosso IBAN ou por Multicaixa Express. Cada inscrição é para uma cadeira, com a sua transferência: para duas cadeiras fazes duas transferências de 7.000 Kz e preenches o formulário duas vezes. O IBAN está na página de inscrição, com botão para copiar.',
+  },
+  {
+    p: 'Quem dá as aulas?',
+    r: 'Tutores: estudantes mais avançados ou colaboradores com experiência de ensino, que conhecem a cadeira e o tipo de provas que vais ter. Não são docentes universitários. São escolhidos pela MUKANDA PREPA e formados por nós antes do arranque. As aulas são online: o teu tutor é o da cadeira, não o da tua universidade.',
   },
   {
     p: 'E as maratonas e as aulas online de 2026?',
-    r: `Na fase gratuita de 2026 (${PERIODO_FASE_GRATUITA}) as maratonas e as aulas online foram totalmente gratuitas. A app web está em manutenção enquanto preparamos a app mobile, e anunciamos o regresso primeiro na MUKANDA Community e nas redes sociais.`,
+    r: `Na fase gratuita de 2026 (${PERIODO_FASE_GRATUITA}) as maratonas e as aulas online foram totalmente gratuitas, com 166 estudantes registados. A app web está em manutenção enquanto preparamos a app mobile, e anunciamos o regresso primeiro na MUKANDA Community e nas redes sociais.`,
   },
   {
-    p: 'O que muda com a app mobile?',
-    r: 'Vamos passar de uma app web para uma app mobile, com mais funcionalidades. Os detalhes serão partilhados à medida que o lançamento se aproxima.',
-  },
-  {
-    p: 'Posso continuar a estudar enquanto a app está em manutenção?',
-    r: 'Sim. Na secção Recursos tens exames passados, materiais de preparação, tópicos dos testes e livros, em pastas de acesso livre.',
-  },
-  {
-    p: 'Como entro na MUKANDA Community?',
-    r: 'Carrega em “Entrar na comunidade”. É uma Comunidade do WhatsApp onde partilhamos as novidades das maratonas, das aulas e da nova app.',
+    p: 'Posso estudar sem pagar nada?',
+    r: 'Podes. Na página Recursos há exames de acesso passados, materiais de preparação, tópicos dos testes e livros, em pastas de acesso livre — sem conta e sem registo. São para o exame de acesso à universidade, não para as cadeiras do Reforço.',
   },
   {
     p: 'Como falo com a equipa?',
-    r: `Pelo WhatsApp ${CONTACTO.telefoneLegivel}, que é o caminho mais rápido, ou por e-mail para ${CONTACTO.emailSuporte}. Está tudo na página Contactos.`,
+    r: `Pelo WhatsApp ${CONTACTO.telefoneLegivel}, que é o caminho mais rápido, ou por e-mail para ${CONTACTO.emailSuporte}. Também podes entrar na MUKANDA Community, a Comunidade do WhatsApp onde partilhamos as novidades.`,
   },
 ];
 

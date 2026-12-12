@@ -200,3 +200,18 @@ main:focus {
   white-space: nowrap;
   border: 0;
 }
+
+/* O que ainda depende de uma decisão por tomar — uma data, um prazo.
+   Fica marcado em vez de passar por texto fechado: "a anunciar" escrito
+   a direito lê-se como se já estivesse decidido.
+
+   Vive aqui, e não no CSS de uma página, porque aparece em três:
+   nas cadeiras do Reforço, nos Termos e nas novidades da inicial. O
+   `background: none` é preciso porque o elemento é um <mark>, e o
+   amarelo que o navegador lhe põe por omissão não é nosso. */
+.por-anunciar {
+  background: none;
+  color: var(--color-gray-mid);
+  font-style: italic;
+  font-weight: 400;
+}

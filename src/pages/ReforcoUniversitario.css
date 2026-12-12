@@ -137,8 +137,6 @@
    alturas diferentes em cada um. */
 .rf-cadeira__ver { margin-top: auto; padding-top: 8px; font-size: 15px; color: var(--color-gray-mid); }
 
-/* O que ainda não está decidido não se escreve como se estivesse. */
-.por-anunciar { color: var(--color-gray-mid); font-style: italic; font-weight: 400; }
 
 .rf-busca { margin-top: 32px; max-width: 560px; }
 .rf-busca label { display: block; font-weight: 600; margin-bottom: 8px; }

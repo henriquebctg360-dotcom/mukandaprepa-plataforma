@@ -40,10 +40,49 @@ A MUKANDA PREPA é uma plataforma digital angolana dedicada à preparação dos 
 
 export const NOTICIAS = [
   {
+    // Dez/2026 — a notícia que abre a edição 2027. Vai em primeiro
+    // porque a lista está por ordem de data e esta é a mais recente; é
+    // também a que a página inicial mostra como "Agora".
+    titulo: 'MUKANDA PREPA lança o Reforço Universitário',
+    data: '15 Dez 2026',
+    estado: 'Agora',
+    cor: '#FB6D1D',
+    imagem: '/noticia-reforco.webp',
+    resumo: 'As aulas começam a 10 de Janeiro de 2027 e as inscrições continuam abertas depois disso.',
+    corpo: `A MUKANDA PREPA, que em 2026 preparou estudantes para o acesso à universidade, dá agora um novo passo: o Reforço Universitário, para quem tem cadeiras do 1.º ano por fazer — caloiros e estudantes de anos seguintes.
+
+Arranca a 10 de Janeiro de 2027, com aulas online em turmas pequenas, nas três semanas antes dos exames do 1.º semestre. Cada cadeira custa 7.000 Kz e os tutores conhecem a cadeira e o tipo de provas que os estudantes vão ter.
+
+As inscrições estão abertas e continuam depois do arranque das aulas: quem entrar mais tarde junta-se à turma da sua cadeira.
+
+## O que é o Reforço Universitário
+
+- Três semanas de revisão intensiva, com três aulas por semana às 21h (hora de Angola).
+- Aulas online no Google Meet, em turmas pequenas.
+- Tutores: estudantes mais avançados ou colaboradores com experiência de ensino, escolhidos e formados pela MUKANDA PREPA.
+- 7.000 Kz por cadeira. Cada inscrição é para uma cadeira.
+
+## Como inscrever-se
+
+- Pagar a cadeira por transferência bancária ou Multicaixa Express.
+- Preencher o formulário de inscrição no site e enviar o comprovativo.
+- Receber a confirmação, o horário e o link da aula por e-mail.
+
+## Segue-nos e partilha com os teus colegas
+
+${CANAIS}
+
+${SOBRE}`,
+  },
+  {
     titulo: 'Vem aí a app mobile MUKANDA PREPA',
     data: '25 Set 2026',
+    estado: 'Brevemente',
+    // Na página inicial o que interessa não é quando a notícia saiu, é
+    // quando a app sai — e isso ainda não está decidido.
+    dataHome: 'Data [[a anunciar]]',
     cor: '#1742E7',
-    imagem: '/noticia-app-mobile.svg',
+    imagem: '/noticia-app-mobile.webp',
     resumo: 'A MUKANDA PREPA está a dar o próximo grande passo: da app web para uma app mobile, com mais funcionalidades e toda a preparação para os exames de acesso na palma da mão.',
     corpo: `A preparação para os exames de acesso ao ensino superior em Angola está prestes a mudar. As equipas de desenvolvimento da MUKANDA PREPA estão a trabalhar na transformação da actual app web numa app mobile, criada para acompanhar os estudantes onde quer que estejam: em casa, a caminho da escola ou naquele intervalo entre aulas.
 
@@ -83,7 +122,7 @@ ${SOBRE}`,
     titulo: 'A app web MUKANDA PREPA entra em manutenção',
     data: '16 Set 2026',
     cor: '#14141F',
-    imagem: '/noticia-manutencao.svg',
+    imagem: '/noticia-manutencao.webp',
     resumo: 'Para preparar a próxima fase, a app web fica temporariamente em manutenção. As maratonas e as aulas online retomam brevemente.',
     corpo: `A App Web MUKANDA PREPA, plataforma digital de preparação para os exames de acesso ao ensino superior em Angola, está em manutenção desde 16 de Setembro de 2026. A pausa é temporária e serve para preparar a próxima fase do projecto, com uma plataforma mais completa e ajustada às necessidades dos estudantes.
 
@@ -108,8 +147,9 @@ ${SOBRE}`,
   {
     titulo: 'Fase gratuita 2026: obrigado a todos os estudantes',
     data: '16 Set 2026',
+    estado: 'Concluído',
     cor: '#FB6D1D',
-    imagem: '/noticia-fase-gratuita.svg',
+    imagem: '/noticia-fase-gratuita.webp',
     resumo: 'Entre 20 de Agosto e 15 de Setembro de 2026, as maratonas e as aulas online da MUKANDA PREPA foram totalmente gratuitas. Os números da fase estão na página inicial.',
     corpo: `Durante quase um mês, estudantes de todo o país abriram a app web da MUKANDA PREPA com o mesmo objectivo: conquistar uma vaga na universidade. Entre 20 de Agosto e 15 de Setembro de 2026, as maratonas e as aulas online foram oferecidas de forma totalmente gratuita, e a resposta superou as expectativas.
 
@@ -147,7 +187,7 @@ ${SOBRE}`,
     titulo: 'MUKANDA PREPA lança a primeira Maratona Nacional',
     data: '20 Ago 2026',
     cor: '#1742E7',
-    imagem: '/noticia-maratona-nacional.svg',
+    imagem: '/noticia-maratona-nacional.webp',
     resumo: 'A primeira maratona aberta a todos os estudantes acontece a 20 de Agosto, às 20h00, com inscrições abertas desde 17 de Agosto.',
     corpo: `Está marcado o arranque de um momento histórico na preparação para os exames de acesso em Angola. A MUKANDA PREPA lança a sua primeira Maratona Nacional, uma sessão de aulas online aberta a todos os estudantes do país, no dia 20 de Agosto de 2026, às 20h00. As inscrições estão abertas desde 17 de Agosto e são totalmente gratuitas.
 
@@ -188,7 +228,7 @@ ${SOBRE}`,
     titulo: 'Lançamento oficial da plataforma MUKANDA PREPA',
     data: '17 Ago 2026',
     cor: '#FB6D1D',
-    imagem: '/noticia-lancamento.svg',
+    imagem: '/noticia-lancamento.webp',
     resumo: 'O website entra oficialmente no ar a 17 de Agosto, ao meio-dia, com a abertura das inscrições para as maratonas.',
     corpo: `Chegou o dia. A MUKANDA PREPA, a nova plataforma digital angolana de preparação para os exames de acesso ao ensino superior, entra oficialmente no ar a 17 de Agosto de 2026, ao meio-dia. O lançamento marca também a abertura das inscrições para as maratonas de aulas online, totalmente gratuitas.
 
@@ -225,7 +265,7 @@ ${SOBRE}`,
     titulo: 'Maratonas e Aulas Online 2026: 100% gratuitas',
     data: '17 Ago 2026',
     cor: '#14141F',
-    imagem: '/noticia-100-gratuitas.svg',
+    imagem: '/noticia-100-gratuitas.webp',
     resumo: 'Nesta primeira fase, as maratonas e as aulas online MUKANDA PREPA 2026 são totalmente gratuitas para todos os estudantes.',
     corpo: `Preparar-se para os exames de acesso ao ensino superior nunca foi tão acessível. Na sua primeira fase, a MUKANDA PREPA abre as maratonas e as aulas online a todos os estudantes do país, sem qualquer custo. Entre 20 de Agosto e 15 de Setembro de 2026, basta uma inscrição para ter acesso a tudo.
 
@@ -267,3 +307,15 @@ ${SOBRE}`,
 
 // As três mais recentes, para o resumo da página Blog.
 export const NOTICIAS_RECENTES = NOTICIAS.slice(0, 3);
+
+// As da página inicial. Não são as três mais recentes: são uma de cada
+// estado — o que está a acontecer, o que vem aí e o que já foi feito.
+// Três notícias por ordem de data podiam ser as três do mesmo assunto,
+// e quem chega à inicial quer ver onde o projecto está, não o último
+// capítulo de uma delas.
+//
+// A ordem é esta e não a das datas: começa no presente.
+const ORDEM_HOME = ['Agora', 'Concluído', 'Brevemente'];
+export const NOTICIAS_HOME = ORDEM_HOME
+  .map((e) => NOTICIAS.find((n) => n.estado === e))
+  .filter(Boolean);

@@ -14,14 +14,16 @@
 
 .tr-versao { margin: 18px 0 0; font-size: 13px; color: var(--color-gray-mid); }
 
-/* O que ainda depende de uma decisão por tomar. Fica marcado em vez de
-   passar por texto fechado: num documento legal, "a anunciar" escrito a
-   direito lê-se como se já estivesse decidido. */
+/* Aqui a marca leva realço, ao contrário do itálico cinzento que leva
+   no resto do site (ver index.css). São cinco pontos por decidir no meio
+   de vinte e cinco: em itálico cinzento passavam despercebidos, e num
+   documento que quem se inscreve aceita, isso não serve. */
 .por-anunciar {
   background: #FFF1E3;
   color: var(--color-orange-texto);
   border-radius: 4px;
   padding: 1px 5px;
+  font-style: normal;
   font-weight: 600;
 }
 

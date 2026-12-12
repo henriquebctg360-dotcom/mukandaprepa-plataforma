@@ -5,11 +5,10 @@ import {
   TutoresHome,
   ContagemHome,
 } from '../components/home/ReforcoNaHome';
+import { NovidadesHome, TestemunhosHome } from '../components/home/NovidadesHome';
 import {
   SobreNosHome,
-  NoticiasHome,
   RecursosHome,
-  TestemunhosHome,
   PerguntasHome,
   ComunidadeHome,
 } from '../components/home/SeccoesHome';
@@ -62,7 +61,10 @@ export default function Homepage() {
         chaves={['estudantes', 'maratonas', 'participacoes', 'aulas']}
       />
       <SobreNosHome />
-      <NoticiasHome />
+      {/* Dez/2026 — as novidades e os testemunhos passaram à forma do
+          protótipo. As anteriores, NoticiasHome e TestemunhosHome, ficam
+          em SeccoesHome.jsx. */}
+      <NovidadesHome />
 
       {/* ESP-19: a secção dos artigos saiu — os professores ainda não os escreveram. */}
       <div className="container home-nota-removida">

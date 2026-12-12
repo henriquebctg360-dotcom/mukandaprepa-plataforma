@@ -31,14 +31,21 @@
   overflow: hidden;
 }
 
+/* Dez/2026 — as imagens provisórias em SVG deram lugar aos cartazes do
+   Leonel Macaia, e com eles a altura fixa de 140 px passou a cortar
+   texto: a 366 px de largura dava 2,6:1 contra os 1,9:1 do ficheiro, e
+   levava o "JUNTOS CELEBRAMOS A FASE GRATUITA" do cartaz do obrigado, a
+   data do da maratona e o rodapé do do lançamento.
+
+   A proporção substitui a altura. `opacity: .85` também saiu: servia
+   para esbater um fundo desenhado, e num cartaz com fotografia e texto
+   lia-se como imagem por carregar. */
 .noticia-card__imagem {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
-  height: 140px;
+  height: auto;
+  aspect-ratio: 1200 / 630;
   object-fit: cover;
-  opacity: 0.85;
 }
 
 /* Protótipo: marca o sítio da imagem enquanto o designer não a entrega. */
