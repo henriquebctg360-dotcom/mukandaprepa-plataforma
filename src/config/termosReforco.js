@@ -41,7 +41,7 @@ export const SECCOES = [
     'titulo': 'Quem somos',
     'blocos': [
       'A MUKANDA PREPA (mukandaprepa.com) é uma **startup angolana de apoio ao estudo**. Trabalhamos 100% à distância e ainda não temos sede; boa parte da equipa está em Luanda.',
-      'Falas connosco por mukandaprepa@gmail.com, por mukandaprepasuporte@gmail.com ou pelo WhatsApp +244 945 370 874 (https://wa.me/244945370874). É por aqui que se trata tudo, incluindo os assuntos da Parte B.',
+      'Falas connosco por mukandaprepasuporte@gmail.com ou pelo WhatsApp +244 945 370 874 (https://wa.me/244945370874). É por aqui que se trata tudo, incluindo os assuntos da Parte B.',
       'Neste documento, **«nós»** é a MUKANDA PREPA e **«tu»** és quem usa o site ou se inscreve no Reforço Universitário.'
     ],
     'parteSeguinte': null

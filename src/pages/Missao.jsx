@@ -10,7 +10,11 @@ const COMPROMISSOS = [
   { valor: 'Gratuito', label: 'Maratonas e aulas online 2026 foram sem custos' },
   { valor: 'Nacional', label: 'Abertas a estudantes de todo o país' },
   { valor: 'No telemóvel', label: 'Pensado para dados móveis e ecrãs pequenos' },
-  { valor: 'Comunidade', label: 'Estudantes e professores lado a lado' },
+  // Tutores, não professores: quem dá o Reforço são estudantes avançados.
+  // (As maratonas de 2026 foram mesmo corrigidas por professores, e onde o
+  // site fala delas a palavra fica — aqui o cartão é sobre a casa, não
+  // sobre a edição passada.)
+  { valor: 'Comunidade', label: 'Estudantes e tutores lado a lado' },
 ];
 
 export default function Missao() {

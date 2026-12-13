@@ -73,13 +73,15 @@ export default function Contactos() {
                 {CONTACTO.telefoneLegivel}
               </a>
             </div>
+            {/* Um e-mail só nesta página. O cartão "E-mail geral", com o
+                mukandaprepa@gmail.com, estava logo ao lado deste: quem vinha
+                perguntar do Reforço tinha de escolher entre dois endereços
+                sem saber qual. O geral continua no rodapé, como endereço da
+                casa; este é o que consta do Edital do Reforço e o que os
+                estudantes já receberam. */}
             <div className="contactos-info__card">
-              <h3>Apoio ao estudante</h3>
+              <h3>E-mail</h3>
               <a href={`mailto:${CONTACTO.emailSuporte}`}>{CONTACTO.emailSuporte}</a>
-            </div>
-            <div className="contactos-info__card">
-              <h3>E-mail geral</h3>
-              <a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a>
             </div>
 
             {/* ESP-33 — quem chegava aqui não encontrava nenhuma rede: estavam
