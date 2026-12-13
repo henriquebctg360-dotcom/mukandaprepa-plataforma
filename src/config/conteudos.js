@@ -28,6 +28,7 @@ export const CONTEUDOS = [
     // Este mapeamento reconstrói a notícia campo a campo, por isso tudo o
     // que não estiver aqui desaparece a caminho da página.
     tituloSeo: n.tituloSeo || null,
+    descricaoSeo: n.descricaoSeo || null,
     resumo: n.resumo,
     corpo: n.corpo || n.resumo,
     cor: n.cor,

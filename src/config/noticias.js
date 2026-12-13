@@ -81,6 +81,9 @@ ${SOBRE}`,
     titulo: 'Vem aí a app mobile MUKANDA PREPA',
     // Idem: o sufixo já traz a marca.
     tituloSeo: 'Vem aí a app mobile',
+    // O resumo tem 169 caracteres e é uma frase só, por isso cortar no
+    // limite deixaria a descrição a meio. Esta diz o mesmo em 135.
+    descricaoSeo: 'O próximo passo: da app web para uma app mobile, com mais funcionalidades e toda a preparação para os exames de acesso na palma da mão.',
     data: '25 Set 2026',
     estado: 'Brevemente',
     // Na página inicial o que interessa não é quando a notícia saiu, é
@@ -155,6 +158,9 @@ ${SOBRE}`,
     titulo: 'Fase gratuita 2026: obrigado a todos os estudantes',
     // 66 caracteres com o sufixo. O Google corta aos ~60.
     tituloSeo: 'Fase gratuita 2026: obrigado a todos',
+    // Só a primeira frase do resumo: a segunda manda o leitor à página
+    // inicial, o que não diz nada a quem está a ler no Google.
+    descricaoSeo: 'Entre 20 de Agosto e 15 de Setembro de 2026, as maratonas e as aulas online da MUKANDA PREPA foram totalmente gratuitas.',
     data: '16 Set 2026',
     estado: 'Concluído',
     cor: '#FB6D1D',

@@ -159,7 +159,7 @@ function plugInPaginasEstaticas() {
         paginas.push({
           ficheiro: `noticias/${n.id}.html`,
           titulo: `${n.tituloSeo || n.titulo} · ${SITE_NOME}`,
-          descricao: n.resumo,
+          descricao: n.descricaoSeo || n.resumo,
           caminho: `/noticias/${n.id}`,
         })
       }

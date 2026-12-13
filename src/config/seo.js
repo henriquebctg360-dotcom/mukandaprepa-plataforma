@@ -93,7 +93,11 @@ export const META_PAGINAS = {
     // falta faz num título de pesquisa — está na descrição e na página.
     // "cadeiras do 1.º ano" fica, que é o que o estudante escreve.
     titulo: 'Reforço Universitário · cadeiras do 1.º ano · MUKANDA PREPA',
-    descricao: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, antes dos exames do 1.º semestre. Online no Google Meet, em grupo. 7.000 Kz por cadeira, a começar a 10 de Janeiro.',
+    // 174 caracteres eram 16 a mais do que o Google mostra. Saiu "do 1.º
+    // semestre", que é redundante logo a seguir a "cadeiras do 1.º ano",
+    // e "intensiva". "Em grupo" passa a "em turmas pequenas", que é como o
+    // resto do site lhe chama. Fica o Google Meet, que é concreto.
+    descricao: 'Três semanas de revisão nas cadeiras do 1.º ano, antes dos exames. Online no Google Meet, em turmas pequenas. 7.000 Kz por cadeira, desde 10 de Janeiro.',
   },
 
   '/inscricao': {

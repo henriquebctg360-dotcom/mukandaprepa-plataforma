@@ -19,7 +19,7 @@ export default function ConteudoDetalhe({ tipo }) {
     // passava dos ~60 caracteres que o Google mostra. O <h1> da página usa
     // sempre o título inteiro.
     titulo: item ? `${item.tituloSeo || item.titulo} · MUKANDA PREPA` : '',
-    descricao: item?.resumo,
+    descricao: item?.descricaoSeo || item?.resumo,
     caminho: `${TIPOS[tipo].rota}/${id}`,
   });
 
