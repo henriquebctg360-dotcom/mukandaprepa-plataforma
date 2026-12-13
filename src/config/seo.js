@@ -29,6 +29,15 @@
 export const EVENTO_META = 'mukandaprepa:meta';
 
 export const SITE_NOME = 'MUKANDA PREPA';
+
+// A imagem que vai no cartão do WhatsApp e das redes. Era fixa para o site
+// todo, escrita à mão no useMeta; agora é esta por omissão e cada página
+// pode trazer a sua em `imagem`.
+//
+// Formato: 1200x630, e JPG ou PNG. WebP não — é metade do peso, mas o
+// leitor do WhatsApp e do Facebook não o lê de forma fiável e o cartão sai
+// sem imagem nenhuma.
+export const IMAGEM_PADRAO = '/og-mukandaprepa-v2.png';
 export const SITE_URL = 'https://www.mukandaprepa.com';
 
 // Dez/2026, com os dados do Search Console à frente: o título anterior era
@@ -107,6 +116,10 @@ export const META_PAGINAS = {
     // falta faz num título de pesquisa — está na descrição e na página.
     // "cadeiras do 1.º ano" fica, que é o que o estudante escreve.
     titulo: 'Reforço Universitário · cadeiras do 1.º ano · MUKANDA PREPA',
+    // O cartaz do Reforço, em vez da imagem genérica da casa. É por
+    // WhatsApp que a maior parte destes links circula, e o cartaz diz a
+    // data, o preço e o que é sem ser preciso ler o texto ao lado.
+    imagem: '/og-reforco-2027.jpg',
     // 174 caracteres eram 16 a mais do que o Google mostra. Saiu "do 1.º
     // semestre", que é redundante logo a seguir a "cadeiras do 1.º ano",
     // e "intensiva". "Em grupo" passa a "em turmas pequenas", que é como o
@@ -116,6 +129,8 @@ export const META_PAGINAS = {
 
   '/inscricao': {
     titulo: 'Inscrição no Reforço Universitário 2027 · MUKANDA PREPA',
+    // O mesmo cartaz: quem recebe este link vem inscrever-se.
+    imagem: '/og-reforco-2027.jpg',
     descricao: 'Inscreve-te no Reforço Universitário: 7.000 Kz por cadeira, pagamento por IBAN ou Multicaixa Express. As aulas começam a 10 de Janeiro de 2027.',
   },
 

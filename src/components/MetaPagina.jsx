@@ -14,6 +14,8 @@ export default function MetaPagina() {
     titulo: detalhe ? '' : meta.titulo,
     descricao: meta.descricao,
     caminho: pathname === '/' ? '' : pathname,
+    // Indefinida na maioria das páginas, e aí o useMeta põe a da casa.
+    imagem: meta.imagem,
   });
 
   return null;

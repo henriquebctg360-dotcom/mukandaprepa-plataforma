@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
 import { CONTACTO, REDES } from './src/config/contactos'
-import { SITE_NOME, SITE_URL, META_PADRAO, META_PAGINAS } from './src/config/seo'
+import { SITE_NOME, SITE_URL, META_PADRAO, META_PAGINAS, IMAGEM_PADRAO } from './src/config/seo'
 import { publicados } from './src/config/conteudos'
 
 // ── Dados estruturados: quem somos e onde estamos (ESP-42) ─────────────────
@@ -111,11 +111,17 @@ const escapar = (t) => String(t)
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;')
 
-function cabecaDaPagina(html, { titulo, descricao, caminho }) {
+function cabecaDaPagina(html, { titulo, descricao, caminho, imagem }) {
   const url = SITE_URL + caminho
   const t = escapar(titulo)
   const d = escapar(descricao)
+  // A imagem do cartão. Sem isto, o HTML gerado ficava com a imagem da casa
+  // mesmo nas páginas que têm a sua — e é este HTML que o WhatsApp lê,
+  // porque não corre JavaScript.
+  const img = escapar(SITE_URL + (imagem || IMAGEM_PADRAO))
   return html
+    .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${img}$2`)
+    .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`)
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${t}$2`)
