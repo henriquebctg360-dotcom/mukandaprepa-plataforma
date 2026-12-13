@@ -1,3 +1,4 @@
+import process from 'node:process'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
@@ -111,15 +112,25 @@ const escapar = (t) => String(t)
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;')
 
-function cabecaDaPagina(html, { titulo, descricao, caminho, imagem }) {
+// De onde se serve a imagem do cartão. No site é sempre o www; numa
+// compilação da Vercel é a própria pré-visualização, porque uma imagem nova
+// ainda não existe no www antes de se publicar e o cartão saía sem ela.
+const BASE_IMAGEM = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : SITE_URL
+
+function cabecaDaPagina(html, { titulo, descricao, caminho, imagem, imagemAlt }) {
   const url = SITE_URL + caminho
   const t = escapar(titulo)
   const d = escapar(descricao)
   // A imagem do cartão. Sem isto, o HTML gerado ficava com a imagem da casa
   // mesmo nas páginas que têm a sua — e é este HTML que o WhatsApp lê,
   // porque não corre JavaScript.
-  const img = escapar(SITE_URL + (imagem || IMAGEM_PADRAO))
-  return html
+  const img = escapar(BASE_IMAGEM + (imagem || IMAGEM_PADRAO))
+  const comAlt = imagemAlt
+    ? html.replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escapar(imagemAlt)}$2`)
+    : html
+  return comAlt
     .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${img}$2`)
     .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${img}$2`)
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)

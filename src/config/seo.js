@@ -120,6 +120,7 @@ export const META_PAGINAS = {
     // WhatsApp que a maior parte destes links circula, e o cartaz diz a
     // data, o preço e o que é sem ser preciso ler o texto ao lado.
     imagem: '/og-reforco-2027.jpg',
+    imagemAlt: 'Reforço Universitário 2027: início a 10 de Janeiro, 7.000 Kz por cadeira, três semanas, online no Google Meet',
     // 174 caracteres eram 16 a mais do que o Google mostra. Saiu "do 1.º
     // semestre", que é redundante logo a seguir a "cadeiras do 1.º ano",
     // e "intensiva". "Em grupo" passa a "em turmas pequenas", que é como o
@@ -131,6 +132,7 @@ export const META_PAGINAS = {
     titulo: 'Inscrição no Reforço Universitário 2027 · MUKANDA PREPA',
     // O mesmo cartaz: quem recebe este link vem inscrever-se.
     imagem: '/og-reforco-2027.jpg',
+    imagemAlt: 'Reforço Universitário 2027: início a 10 de Janeiro, 7.000 Kz por cadeira, três semanas, online no Google Meet',
     descricao: 'Inscreve-te no Reforço Universitário: 7.000 Kz por cadeira, pagamento por IBAN ou Multicaixa Express. As aulas começam a 10 de Janeiro de 2027.',
   },
 
