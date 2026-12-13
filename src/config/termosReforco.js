@@ -10,7 +10,7 @@
 // '- ' faz lista, **assim** é negrito e [[assim]] marca um ponto que
 // ainda depende de uma decisão por tomar.
 
-export const VERSAO = 'Versão 1.2 · 8 de Dezembro de 2026 · [[data de entrada em vigor a anunciar]]';
+export const VERSAO = 'Versão 1.2 · 8 de Dezembro de 2026 · em vigor desde 15 de Dezembro de 2026';
 
 // As três coisas que uma pessoa precisa de saber sem ler 25 pontos.
 export const PONTOS_CHAVE = [
@@ -22,7 +22,7 @@ export const PONTOS_CHAVE = [
 export const AVISO = {
   'titulo': 'Documento analisado pela gestão.',
   'corpo': [
-    'Texto aceite na Reunião Geral de 30/11/2026 e **analisado pela gestora administrativa**. Os poucos pontos marcados [[a anunciar]] dependem de decisões que ainda não foram tomadas.',
+    'Texto aceite na Reunião Geral de 30/11/2026 e **analisado pela gestora administrativa**. Falta confirmar um prazo de conservação no ponto 19, marcado [[a confirmar com a contabilidade]]; o resto está fechado.',
     '**O que mudou da v1.1 para a v1.2 (08/12):** a inscrição passou a fazer-se num formulário, e cada inscrição é para uma cadeira, com a sua transferência. Ver o ponto 6.'
   ]
 };
@@ -94,7 +94,8 @@ export const SECCOES = [
     'titulo': 'Desistência e devolução',
     'blocos': [
       '**Devolvemos o valor que pagaste se a MUKANDA PREPA não reunir as condições** — falta de tutor ou de meios — para formar uma turma na cadeira em que te inscreveste.',
-      'As condições para os outros casos, incluindo a desistência por tua iniciativa, são [[a anunciar]].'
+      '**Se desistires por tua iniciativa, o valor pago não é devolvido**, tenhas ou não assistido a alguma aula. O lugar na turma fica reservado em teu nome assim que confirmamos o pagamento, e deixa de poder ser dado a outra pessoa.',
+      'Se tiveres um motivo de força maior, fala connosco pelo WhatsApp antes da primeira aula. Não prometemos a devolução, mas ouvimos o caso.'
     ],
     'parteSeguinte': null
   },
@@ -213,7 +214,7 @@ export const SECCOES = [
     'n': '16',
     'titulo': 'Onde os dados ficam guardados',
     'blocos': [
-      '- **Quando envias a inscrição**, ela entra pelo formulário de inscrição e fica guardada nas ferramentas listadas no ponto 17. O sistema que recebe o formulário é [[a anunciar]] pela equipa de Suporte Informático.'
+      '- **Quando envias a inscrição**, ela entra por um **Google Forms** e fica guardada nas ferramentas listadas no ponto 17. O comprovativo que anexas fica no **Google Drive** da MUKANDA PREPA, na conta que recebe o formulário.'
     ],
     'parteSeguinte': null
   },
@@ -234,8 +235,8 @@ export const SECCOES = [
             'Angola'
           ],
           [
-            'Google (Gmail, Google Meet)',
-            'Email, nome e o que enviares por email',
+            'Google (Forms, Drive, Gmail, Google Meet)',
+            'A inscrição e o comprovativo, email, nome e o que enviares por email',
             'Fora de Angola'
           ],
           [
