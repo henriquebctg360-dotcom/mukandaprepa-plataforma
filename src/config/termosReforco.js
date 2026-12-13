@@ -10,7 +10,7 @@
 // '- ' faz lista, **assim** é negrito e [[assim]] marca um ponto que
 // ainda depende de uma decisão por tomar.
 
-export const VERSAO = 'Versão 1.2 · 8 de Dezembro de 2026 · em vigor desde 15 de Dezembro de 2026';
+export const VERSAO = 'Versão 1.2 · 8 de Dezembro de 2026 · em vigor desde 14 de Dezembro de 2026';
 
 // As três coisas que uma pessoa precisa de saber sem ler 25 pontos.
 export const PONTOS_CHAVE = [
@@ -85,7 +85,7 @@ export const SECCOES = [
     'n': '6',
     'titulo': 'Inscrição e pagamento',
     'blocos': [
-      '- O preço é de **7.000 Kz por cadeira**, para as 3 semanas de reforço. É o mesmo qualquer que seja a data em que te inscreves.\n- **Cada inscrição é para uma cadeira**, com a sua própria transferência e o seu próprio comprovativo. Se quiseres reforço em mais do que uma cadeira, inscreves-te uma vez por cada: duas cadeiras são duas transferências de 7.000 Kz e dois formulários.\n- As inscrições abrem a **15/12/2026** e continuam abertas até à última aula.\n- Primeiro pagas, depois preenches o **formulário de inscrição**, onde anexas o comprovativo e deixas os teus dados.\n- Pagas por transferência para o IBAN (banco **BAI**) indicado na página de inscrição, ou por Multicaixa Express. Se puderes, paga a partir de uma conta BAI — é assim que a transferência chega no mesmo dia.\n- A inscrição só está feita quando confirmarmos o pagamento. Até lá não há lugar reservado.\n- Confirmado o pagamento, recebes um email e entras no grupo de WhatsApp da tua turma.'
+      '- O preço é de **7.000 Kz por cadeira**, para as 3 semanas de reforço. É o mesmo qualquer que seja a data em que te inscreves.\n- **Cada inscrição é para uma cadeira**, com a sua própria transferência e o seu próprio comprovativo. Se quiseres reforço em mais do que uma cadeira, inscreves-te uma vez por cada: duas cadeiras são duas transferências de 7.000 Kz e dois formulários.\n- As inscrições abrem a **14/12/2026** e continuam abertas até à última aula.\n- Primeiro pagas, depois preenches o **formulário de inscrição**, onde anexas o comprovativo e deixas os teus dados.\n- Pagas por transferência para o IBAN (banco **BAI**) indicado na página de inscrição, ou por Multicaixa Express. Se puderes, paga a partir de uma conta BAI — é assim que a transferência chega no mesmo dia.\n- A inscrição só está feita quando confirmarmos o pagamento. Até lá não há lugar reservado.\n- Confirmado o pagamento, recebes um email e entras no grupo de WhatsApp da tua turma.'
     ],
     'parteSeguinte': null
   },
