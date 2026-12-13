@@ -44,6 +44,9 @@ export const NOTICIAS = [
     // porque a lista está por ordem de data e esta é a mais recente; é
     // também a que a página inicial mostra como "Agora".
     titulo: 'MUKANDA PREPA lança o Reforço Universitário',
+    // O <title> leva sempre "· MUKANDA PREPA" no fim, e este título
+    // começa pela marca: no Google sairia duas vezes na mesma linha.
+    tituloSeo: 'Lançamento do Reforço Universitário 2027',
     data: '15 Dez 2026',
     estado: 'Agora',
     cor: '#FB6D1D',
@@ -76,6 +79,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'Vem aí a app mobile MUKANDA PREPA',
+    // Idem: o sufixo já traz a marca.
+    tituloSeo: 'Vem aí a app mobile',
     data: '25 Set 2026',
     estado: 'Brevemente',
     // Na página inicial o que interessa não é quando a notícia saiu, é
@@ -120,6 +125,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'A app web MUKANDA PREPA entra em manutenção',
+    // A marca sairia duas vezes na mesma linha do Google.
+    tituloSeo: 'A app web entra em manutenção',
     data: '16 Set 2026',
     cor: '#14141F',
     imagem: '/noticia-manutencao.webp',
@@ -146,6 +153,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'Fase gratuita 2026: obrigado a todos os estudantes',
+    // 66 caracteres com o sufixo. O Google corta aos ~60.
+    tituloSeo: 'Fase gratuita 2026: obrigado a todos',
     data: '16 Set 2026',
     estado: 'Concluído',
     cor: '#FB6D1D',
@@ -185,6 +194,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'MUKANDA PREPA lança a primeira Maratona Nacional',
+    // 64 caracteres, e com a marca repetida.
+    tituloSeo: 'A primeira Maratona Nacional',
     data: '20 Ago 2026',
     cor: '#1742E7',
     imagem: '/noticia-maratona-nacional.webp',
@@ -226,6 +237,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'Lançamento oficial da plataforma MUKANDA PREPA',
+    // 62 caracteres com o sufixo, e a marca duas vezes.
+    tituloSeo: 'Lançamento oficial da plataforma',
     data: '17 Ago 2026',
     cor: '#FB6D1D',
     imagem: '/noticia-lancamento.webp',
@@ -263,6 +276,8 @@ ${SOBRE}`,
   },
   {
     titulo: 'Maratonas e Aulas Online 2026: 100% gratuitas',
+    // 61 caracteres com o sufixo, um a mais do que o Google mostra.
+    tituloSeo: 'Maratonas e Aulas Online 2026, 100% grátis',
     data: '17 Ago 2026',
     cor: '#14141F',
     imagem: '/noticia-100-gratuitas.webp',

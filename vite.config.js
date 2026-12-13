@@ -158,7 +158,7 @@ function plugInPaginasEstaticas() {
       for (const n of publicados('noticia')) {
         paginas.push({
           ficheiro: `noticias/${n.id}.html`,
-          titulo: `${n.titulo} · ${SITE_NOME}`,
+          titulo: `${n.tituloSeo || n.titulo} · ${SITE_NOME}`,
           descricao: n.resumo,
           caminho: `/noticias/${n.id}`,
         })

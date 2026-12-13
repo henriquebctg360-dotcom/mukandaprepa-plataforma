@@ -25,6 +25,9 @@ export const CONTEUDOS = [
     id: `noticia-${slug(n.titulo)}`,
     tipo: 'noticia',
     titulo: n.titulo,
+    // Este mapeamento reconstrói a notícia campo a campo, por isso tudo o
+    // que não estiver aqui desaparece a caminho da página.
+    tituloSeo: n.tituloSeo || null,
     resumo: n.resumo,
     corpo: n.corpo || n.resumo,
     cor: n.cor,

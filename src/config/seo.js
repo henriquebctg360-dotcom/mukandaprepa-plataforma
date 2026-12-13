@@ -89,7 +89,10 @@ export const META_PAGINAS = {
   // escreve na pesquisa — ninguém procura "MUKANDA PREPA" para encontrar
   // explicações de Cálculo I.
   '/reforco-universitario': {
-    titulo: 'Reforço Universitário 2027 · cadeiras do 1.º ano · MUKANDA PREPA',
+    // Sem o "2027": a 64 o Google cortava o fim, e o ano é o que menos
+    // falta faz num título de pesquisa — está na descrição e na página.
+    // "cadeiras do 1.º ano" fica, que é o que o estudante escreve.
+    titulo: 'Reforço Universitário · cadeiras do 1.º ano · MUKANDA PREPA',
     descricao: 'Três semanas de revisão intensiva nas cadeiras do 1.º ano, antes dos exames do 1.º semestre. Online no Google Meet, em grupo. 7.000 Kz por cadeira, a começar a 10 de Janeiro.',
   },
 
@@ -99,7 +102,10 @@ export const META_PAGINAS = {
   },
 
   '/termos-reforco': {
-    titulo: 'Termos e Política de Privacidade do Reforço Universitário · MUKANDA PREPA',
+    // 73 caracteres eram 13 a mais do que o Google mostra. "Termos e
+    // Privacidade" é como o próprio site lhe chama no menu e no "Continua
+    // por aqui"; o <h1> da página mantém o nome inteiro.
+    titulo: 'Termos e Privacidade do Reforço 2027 · MUKANDA PREPA',
     descricao: 'As condições de inscrição no Reforço Universitário 2027 e o tratamento dos dados pessoais, ao abrigo da Lei 22/11 da República de Angola.',
   },
 

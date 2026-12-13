@@ -15,7 +15,10 @@ export default function ConteudoDetalhe({ tipo }) {
 
   // ESP-22: o título e a descrição desta página vêm do próprio conteúdo.
   useMeta({
-    titulo: item ? `${item.titulo} · MUKANDA PREPA` : '',
+    // `tituloSeo` só existe onde o título visivel, mais o sufixo da marca,
+    // passava dos ~60 caracteres que o Google mostra. O <h1> da página usa
+    // sempre o título inteiro.
+    titulo: item ? `${item.tituloSeo || item.titulo} · MUKANDA PREPA` : '',
     descricao: item?.resumo,
     caminho: `${TIPOS[tipo].rota}/${id}`,
   });
