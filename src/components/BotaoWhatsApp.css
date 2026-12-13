@@ -1,0 +1,52 @@
+/* O botão de WhatsApp que acompanha o scroll.
+
+   As medidas são as do protótipo, lidas lá: 56 px de lado, 18 de cada bordo,
+   raio inteiro, ícone a 28 e a sombra a 22 de desfoque com 22% de preto.
+
+   O verde é o #147A3D da marca, e não o #25D366 do WhatsApp. É uma escolha
+   do protótipo e fica: o verde do WhatsApp ao lado do laranja da casa puxa
+   o olho para a aplicação em vez de para nós, e sobre branco não tem
+   contraste para o ícone branco lá dentro. */
+.wa-flutua {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  /* Abaixo dos 100 da barra de navegação: no telemóvel o menu abre num
+     painel que desce pelo ecrã, e é esse que tem de passar à frente. */
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #147A3D;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.wa-flutua svg {
+  width: 28px;
+  height: 28px;
+  fill: #FFFFFF;
+}
+
+.wa-flutua:hover {
+  background: #0F5C2E;
+}
+
+/* Escondido enquanto houver outro caminho para o WhatsApp no ecrã.
+   O `visibility` é o que o tira da ordem de tabulação — sem ele, o teclado
+   continuava a parar num botão invisível. */
+.wa-flutua--oculto {
+  opacity: 0;
+  transform: scale(.8);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Quem pediu menos movimento não leva o salto de escala. O desaparecimento
+   continua a acontecer — o que sai é a animação. */
+@media (prefers-reduced-motion: reduce) {
+  .wa-flutua { transition: none; }
+  .wa-flutua--oculto { transform: none; }
+}

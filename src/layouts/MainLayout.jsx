@@ -3,6 +3,7 @@ import MetaPagina from '../components/MetaPagina';
 import FaixaReforco from '../components/FaixaReforco';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import BotaoWhatsApp from '../components/BotaoWhatsApp';
 import ContinuarPor from '../components/ContinuarPor';
 import { ligacoesDe } from '../config/ligacoes';
 
@@ -28,6 +29,10 @@ export default function MainLayout() {
         <ContinuarPor paginas={ligacoesDe(pathname)} />
       </main>
       <Footer />
+      {/* Depois do rodapé de propósito: é fixo no ecrã, por isso a posição no
+          HTML não lhe muda o lugar, mas muda a ordem do teclado — assim é o
+          último a receber foco, depois de todo o conteúdo. */}
+      <BotaoWhatsApp />
     </>
   );
 }
