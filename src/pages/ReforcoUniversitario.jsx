@@ -366,7 +366,7 @@ export default function ReforcoUniversitario() {
       <section className="rf-remate">
         <div className="container rf-remate__inner">
           <h2>Pronto para começar?</h2>
-          <Link to="/inscricao" className="btn btn-white">Inscrever-me</Link>
+          <Link to="/inscricao" className="btn btn-primary">Inscrever-me</Link>
         </div>
       </section>
 

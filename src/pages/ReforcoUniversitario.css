@@ -361,7 +361,20 @@
 /* Os 44px de cada lado eram para o título e o botão lado a lado. Em
    coluna o conteúdo passou a ter duas linhas, e 44 deixavam-no apertado
    contra o rodapé. São os 64 do protótipo. */
-.rf-remate { background: var(--color-dark); padding: 64px 0; }
+/* Clara com botão laranja, como no protótipo — medido lá: #FBFBFB de
+   fundo e o laranja da marca no botão.
+
+   A borda em baixo não vem do protótipo, e é precisa aqui: lá o remate
+   dá directamente para o rodapé, e aqui tem o "Continua por aqui" pelo
+   meio, que é #FBFBFB também. Sem a linha, os dois liam-se como um
+   bloco único e a pergunta ficava a flutuar por cima de três cartões
+   — que é o mesmo defeito que o comentário do protótipo descreve, do
+   outro lado. */
+.rf-remate {
+  background: #FBFBFB;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--color-border);
+}
 
 /* Em coluna e ao centro, como no protótipo — medido lá: flex-direction
    column, align-items e text-align center, gap 24. Estava em linha e
@@ -383,7 +396,7 @@
   gap: 24px;
 }
 
-.rf-remate h2 { margin: 0; color: #FFFFFF; font-size: 24px; }
+.rf-remate h2 { margin: 0; color: var(--color-dark); font-size: 24px; }
 
 /* ── Ecrãs estreitos ──────────────────────────────────────────────────── */
 @media (max-width: 1000px) {
