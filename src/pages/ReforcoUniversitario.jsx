@@ -42,6 +42,12 @@ export default function ReforcoUniversitario() {
     : `São ${OFERTA.length} cadeiras nesta edição. ${comTutor} já têm tutor; nas outras estamos a fechar o nome.`;
 
   const destaque = DESTAQUE.map((n) => OFERTA.find((c) => c.nome === n)).filter(Boolean);
+
+  // A busca só faz sentido enquanto houver cadeiras que não cabem nos
+  // cartões. Desde 13/12/2026 são três, todas em cartão, e pedir a alguém
+  // que escreva o nome de uma cadeira que tem debaixo dos olhos é fazer
+  // parecer que há mais atrás dela. Quando entrar a quarta, volta sozinha.
+  const haCadeirasForaDosCartoes = OFERTA.length > destaque.length;
   const fechar = () => setJanela(null);
 
   return (
@@ -129,8 +135,22 @@ export default function ReforcoUniversitario() {
             ))}
           </div>
 
-          {/* A lista começa vazia. As nove de uma vez são uma parede que
+          {/* Sem busca, o convite para pedir outra cadeira não pode
+              desaparecer com ela: é por aqui que sabemos quais abrir a
+              seguir, e com seis cadeiras de fora conta mais do que contava. */}
+          {!haCadeirasForaDosCartoes && (
+            <p className="rf-apoio rf-busca__vazia">
+              Não vês a tua cadeira?{' '}
+              <a href={whatsappCom(WA_OUTRA_CADEIRA)} target="_blank" rel="noreferrer">
+                Diz-nos qual é no WhatsApp
+              </a>{' '}
+              — é assim que decidimos as que abrem a seguir.
+            </p>
+          )}
+
+          {/* A lista começa vazia. Todas de uma vez são uma parede que
               ninguém lê; quem procura uma cadeira escreve o nome dela. */}
+          {haCadeirasForaDosCartoes && (
           <div className="rf-busca">
             <label htmlFor="busca-cadeira">Procura a tua cadeira</label>
             <input
@@ -175,6 +195,7 @@ export default function ReforcoUniversitario() {
               </p>
             )}
           </div>
+          )}
         </div>
       </section>
 

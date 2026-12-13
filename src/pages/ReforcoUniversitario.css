@@ -130,6 +130,11 @@
 .rf-cadeira__ver { margin-top: auto; padding-top: 8px; font-size: 15px; color: var(--color-gray-mid); }
 
 
+/* O convite que fica no lugar da busca, quando todas as cadeiras já estão
+   em cartão. Mesma margem da busca que substitui, para a secção não mudar
+   de altura quando entrar a quarta cadeira e a busca voltar. */
+.rf-busca__vazia { margin-top: 32px; max-width: 560px; }
+
 .rf-busca { margin-top: 32px; max-width: 560px; }
 .rf-busca label { display: block; font-weight: 600; margin-bottom: 8px; }
 

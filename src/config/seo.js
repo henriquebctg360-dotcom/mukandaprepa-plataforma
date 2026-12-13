@@ -101,7 +101,7 @@ export const META_PAGINAS = {
 
   // Reforço Universitário 2027. O título começa pelo que a pessoa
   // escreve na pesquisa — ninguém procura "MUKANDA PREPA" para encontrar
-  // explicações de Cálculo I.
+  // explicações de Análise Matemática I.
   '/reforco-universitario': {
     // Sem o "2027": a 64 o Google cortava o fim, e o ano é o que menos
     // falta faz num título de pesquisa — está na descrição e na página.

@@ -7,20 +7,30 @@
 // Prototipo-Site-Reforco), onde estas listas viviam no <script> da página.
 
 // ── A oferta ─────────────────────────────────────────────────────────────
-// Só se anuncia uma cadeira quando ela existe mesmo nesta edição. A frase
-// que diz quantas são e quantas já têm tutor é calculada a partir daqui e
-// de TUTORES — nunca se escreve um número à mão, para não ficar desactual
-// quando entrar um tutor novo.
+// Só se anuncia uma cadeira quando ela existe mesmo nesta edição E tem
+// tutor confirmado. A frase que diz quantas são é calculada a partir daqui
+// e de TUTORES — nunca se escreve um número à mão, para não ficar
+// desactual quando entrar um tutor novo.
+//
+// 13/12/2026: eram nove, e seis delas estavam anunciadas com "tutor a
+// anunciar" a 28 dias da primeira aula. Decisão do Henrique: só fica no
+// site a cadeira que tem tutor confirmado. As outras voltam à medida que
+// os tutores forem fechados — basta pôr a cadeira nesta lista e o tutor
+// em TUTORES, e a página trata do resto (a frase do número, os cartões e
+// a busca ajustam-se sozinhos).
+//
+// As que saíram, para voltarem a entrar: Análise Matemática II, Cálculo I,
+// Cálculo II, Contabilidade Geral II, Física e Biologia.
 export const CADEIRAS_OFERTA = [
-  'Análise Matemática I', 'Análise Matemática II',
-  'Cálculo I', 'Cálculo II',
-  'Contabilidade Geral I', 'Contabilidade Geral II',
-  'Física', 'Química', 'Biologia',
+  'Análise Matemática I',
+  'Contabilidade Geral I',
+  'Química',
 ];
 
-// As que aparecem em cartão, antes da busca.
+// As que aparecem em cartão, antes da busca. Hoje são todas — e enquanto
+// forem todas, a página esconde a busca, que não teria onde procurar.
 export const DESTAQUE = [
-  'Análise Matemática I', 'Cálculo I', 'Contabilidade Geral I', 'Química',
+  'Análise Matemática I', 'Contabilidade Geral I', 'Química',
 ];
 
 // ── Os tutores ───────────────────────────────────────────────────────────
