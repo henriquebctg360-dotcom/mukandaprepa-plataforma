@@ -31,9 +31,23 @@ export const EVENTO_META = 'mukandaprepa:meta';
 export const SITE_NOME = 'MUKANDA PREPA';
 export const SITE_URL = 'https://www.mukandaprepa.com';
 
+// Dez/2026, com os dados do Search Console à frente: o título anterior era
+// só "Exame de acesso à universidade em Angola" e não mencionava o Reforço.
+// Não havia posição a perder em mudá-lo — 11 cliques em 8 dias, nenhuma
+// busca listada, nove deles de França; a posição 1,25 da inicial é busca de
+// marca, não busca genérica.
+//
+// "Exame de acesso" fica à frente na mesma, e não por inércia: é a única
+// expressão aqui que alguém escreve no Google sem conhecer a casa. "Reforço
+// Universitário" é o nome do produto, e quem o procura já nos conhece.
+// Saiu "em Angola", que o domínio e o conteúdo já dizem.
+//
+// A descrição acompanha: um título que promete o Reforço em cima de um
+// texto que só fala das maratonas de 2026 desmente-se a si próprio na
+// mesma caixa do Google.
 export const META_PADRAO = {
-  titulo: 'Exame de acesso à universidade em Angola · MUKANDA PREPA',
-  descricao: 'Preparação para o exame de acesso ao ensino superior em Angola: maratonas com questões de exames reais, aulas online e uma comunidade de estudantes.',
+  titulo: 'Exame de acesso e Reforço Universitário · MUKANDA PREPA',
+  descricao: 'Preparação para o exame de acesso ao ensino superior em Angola, e reforço nas cadeiras do 1.º ano: maratonas, aulas online e uma comunidade de estudantes.',
 };
 
 export const META_PAGINAS = {
