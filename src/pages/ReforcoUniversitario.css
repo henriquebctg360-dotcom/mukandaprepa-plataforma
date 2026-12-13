@@ -358,13 +358,29 @@
 .rf-pergunta[open] summary::after { content: '−'; }
 
 /* ── Remate ───────────────────────────────────────────────────────────── */
-.rf-remate { background: var(--color-dark); padding: 44px 0; }
+/* Os 44px de cada lado eram para o título e o botão lado a lado. Em
+   coluna o conteúdo passou a ter duas linhas, e 44 deixavam-no apertado
+   contra o rodapé. São os 64 do protótipo. */
+.rf-remate { background: var(--color-dark); padding: 64px 0; }
 
+/* Em coluna e ao centro, como no protótipo — medido lá: flex-direction
+   column, align-items e text-align center, gap 24. Estava em linha e
+   encostado à esquerda, e numa faixa que atravessa o ecrã inteiro isso
+   deixava dois terços de escuro vazio à direita da pergunta.
+
+   O `flex-wrap` saiu: em coluna não há o que envolver, e era ele que
+   tratava do telemóvel, onde isto agora já nasce empilhado.
+
+   O fundo escuro e o botão branco ficam: no protótipo esta faixa é clara
+   com botão laranja, mas aqui ela remata uma página que já vem de
+   secções claras, e o contraste é que a faz parar o olho. */
 .rf-remate__inner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
 }
 
 .rf-remate h2 { margin: 0; color: #FFFFFF; font-size: 24px; }
