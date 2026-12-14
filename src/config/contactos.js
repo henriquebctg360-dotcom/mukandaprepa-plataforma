@@ -62,10 +62,12 @@ export const REDES = [
     url: 'https://www.instagram.com/mukandaprepa/',
   },
   {
+    // Página indicada pela direcção a 14 Dez 2026. Não é a mesma que estava
+    // aqui antes (profile.php?id=61591268696768): são duas páginas distintas.
     id: 'facebook',
     nome: 'Facebook',
     conta: 'MUKANDA PREPA',
-    url: 'https://www.facebook.com/profile.php?id=61591268696768',
+    url: 'https://www.facebook.com/mukandaprepa',
   },
   {
     // Conta nova, dada pela direcção a 17 Nov 2026. A anterior era

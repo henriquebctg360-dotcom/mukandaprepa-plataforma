@@ -88,9 +88,8 @@ export const UNIVERSIDADES = [
 // gente o usa: agora pergunta-se qual.
 //
 // A lista NÃO se repete aqui: vem de config/contactos.js, que já é a fonte
-// única das redes do site. O protótipo tinha o Facebook em
-// facebook.com/mukandaprepa e o site tem-no em profile.php?id=…; manter
-// duas listas era garantir que um dia divergiam.
+// única das redes do site. Manter duas listas era garantir que um dia
+// divergiam — e já tinha acontecido com o Facebook.
 //
 // Reexportado para quem só trabalha no Reforço não ter de saber disso.
 export { REDES } from './contactos';
