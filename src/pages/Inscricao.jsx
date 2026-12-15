@@ -110,6 +110,16 @@ export default function Inscricao() {
             O teu navegador não mostra vídeo.{' '}
             <a href="/videos/reforco-como-me-inscrevo.mp4">Descarregar o vídeo</a>.
           </video>
+          {/* O mesmo botão do passo 2, logo a seguir ao vídeo. Decisão da
+              direcção a 16/12/2026: quem acaba de ver o vídeo quer
+              inscrever-se já, e ter de ler a página toda até ao botão
+              fazia-o perder o interesse. Quem quiser ler, tem-no lá em baixo. */}
+          <div className="insc-topo__accao">
+            <a className="btn btn-primary" href={FORMULARIO} target="_blank" rel="noreferrer">
+              Começar a inscrição
+            </a>
+            <p className="rf-mini">Os dados para pagar estão logo abaixo.</p>
+          </div>
         </div>
       </section>
 
@@ -190,7 +200,7 @@ export default function Inscricao() {
 
               <div className="insc-accao">
                 <a className="btn btn-primary" href={FORMULARIO} target="_blank" rel="noreferrer">
-                  Inscrever-me
+                  Começar a inscrição
                 </a>
               </div>
 

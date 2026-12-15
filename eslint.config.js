@@ -7,7 +7,10 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores([
     'dist',
-    'Backend/**'
+    'Backend/**',
+    // O script do Google Forms corre no Apps Script, não no navegador: as
+    // funções da Google (FormApp, MailApp…) não existem para o lint.
+    'docs/**'
   ]),
   {
     files: ['**/*.{js,jsx}'],

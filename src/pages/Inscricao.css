@@ -258,6 +258,24 @@
    O 260 da base é o ponto de quebra: abaixo de ~530 px de caixa os dois
    passam a linhas separadas, cada um à largura toda, sem precisar de
    media query. O tecto de 740 impede que estiquem com o cartão. */
+/* O botão a seguir ao vídeo: ao centro, como o resto do topo, e da
+   largura do vídeo no telemóvel, onde um botão estreito se perde. */
+.insc-topo__accao {
+  margin: 28px auto 0;
+  max-width: 720px;
+  text-align: center;
+}
+.insc-topo__accao .btn {
+  min-width: 280px;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(251, 109, 29, .28);
+}
+.insc-topo__accao .rf-mini { margin: 12px 0 0; }
+
+@media (max-width: 640px) {
+  .insc-topo__accao .btn { width: 100%; min-width: 0; }
+}
+
 .insc-accao {
   display: flex;
   flex-wrap: wrap;
