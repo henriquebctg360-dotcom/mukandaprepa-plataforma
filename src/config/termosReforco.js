@@ -10,7 +10,7 @@
 // '- ' faz lista, **assim** é negrito e [[assim]] marca um ponto que
 // ainda depende de uma decisão por tomar.
 
-export const VERSAO = 'Versão 1.4 · 16 de Dezembro de 2026';
+export const VERSAO = 'Versão 1.5 · 16 de Dezembro de 2026';
 
 // As três coisas que uma pessoa precisa de saber sem ler 25 pontos.
 export const PONTOS_CHAVE = [
@@ -22,7 +22,7 @@ export const PONTOS_CHAVE = [
 export const AVISO = {
   'titulo': 'Documento analisado pela gestão.',
   'corpo': [
-    'Texto aceite na Reunião Geral de 30/11/2026 e **analisado pela gestora administrativa**. Falta confirmar um prazo de conservação no ponto 19, marcado [[a confirmar com a contabilidade]]; o resto está fechado.',
+    'Texto aceite na Reunião Geral de 30/11/2026 e **analisado pela gestora administrativa**. O prazo de conservação do comprovativo, no ponto 19, foi confirmado com a contabilidade a 16/12/2026.',
     '**O que mudou da v1.1 para a v1.2 (08/12):** a inscrição passou a fazer-se num formulário, e cada inscrição é para uma cadeira, com a sua transferência. Ver o ponto 6.'
   ]
 };
@@ -278,7 +278,7 @@ export const SECCOES = [
     'n': '19',
     'titulo': 'Quanto tempo guardamos',
     'blocos': [
-      'A lei diz que os dados só podem ser guardados o tempo necessário. Estes prazos são uma **proposta** e têm de ser confirmados:',
+      'A lei diz que os dados só podem ser guardados o tempo necessário. Guardamo-los assim:',
       {
         'cabecalho': [
           'O quê',
@@ -291,7 +291,7 @@ export const SECCOES = [
           ],
           [
             'Comprovativo e registo do pagamento',
-            'O prazo das obrigações fiscais — [[a confirmar com a contabilidade]]'
+            'Até 31 de Janeiro de 2027, quando fecham as inscrições. Depois são apagados'
           ],
           [
             'Mensagens de WhatsApp e email',
