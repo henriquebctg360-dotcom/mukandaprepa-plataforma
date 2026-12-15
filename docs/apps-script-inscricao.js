@@ -41,12 +41,15 @@ const WHATSAPP_LINK = 'https://wa.me/244945370874';
 const EMAIL_RESPOSTAS = 'mukandaprepasuporte@gmail.com';
 const PRAZO_HORAS = 48;
 const FUSO = 'Africa/Luanda';
+const ID_FORMULARIO = '1CgOJHA49NHtSamXAp9Q4VnLU3P2k6_yekCA3C71c81Y';
 
 // Correr esta, UMA vez, à mão. Está em primeiro lugar de propósito: é a
 // que o editor escolhe por omissão no botão Executar. Pode correr-se de
 // novo sem duplicar: apaga o gatilho antigo antes de criar o novo.
 function instalar() {
-  const form = FormApp.getActiveForm();
+  // getActiveForm só existe quando o script foi criado DENTRO do formulário.
+  // Num projecto criado à parte, em script.google.com, vai-se pelo ID.
+  const form = FormApp.getActiveForm() || FormApp.openById(ID_FORMULARIO);
   ScriptApp.getProjectTriggers()
     .filter((g) => g.getHandlerFunction() === 'aoEnviar')
     .forEach((g) => ScriptApp.deleteTrigger(g));
