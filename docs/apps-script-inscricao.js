@@ -42,7 +42,24 @@ const EMAIL_RESPOSTAS = 'mukandaprepasuporte@gmail.com';
 const PRAZO_HORAS = 48;
 const FUSO = 'Africa/Luanda';
 
+// Correr esta, UMA vez, à mão. Está em primeiro lugar de propósito: é a
+// que o editor escolhe por omissão no botão Executar. Pode correr-se de
+// novo sem duplicar: apaga o gatilho antigo antes de criar o novo.
+function instalar() {
+  const form = FormApp.getActiveForm();
+  ScriptApp.getProjectTriggers()
+    .filter((g) => g.getHandlerFunction() === 'aoEnviar')
+    .forEach((g) => ScriptApp.deleteTrigger(g));
+  ScriptApp.newTrigger('aoEnviar').forForm(form).onFormSubmit().create();
+  Logger.log('Instalado. A partir de agora, cada inscrição enviada manda o email ao estudante.');
+}
+
+// Não se corre à mão: é o gatilho que a chama, com a resposta enviada.
 function aoEnviar(e) {
+  if (!e || !e.response) {
+    Logger.log('Esta função não se corre à mão. Escolhe "instalar" na barra de cima e carrega em Executar.');
+    return;
+  }
   const resposta = e.response;
   const itens = resposta.getItemResponses();
   const porTitulo = (re) => itens.find((r) => re.test(r.getItem().getTitle()));
@@ -126,14 +143,4 @@ function valor(itemResposta) {
   if (!itemResposta) return '';
   const v = itemResposta.getResponse();
   return Array.isArray(v) ? v.join(', ') : String(v || '').trim();
-}
-
-// Correr UMA vez, à mão. Pode correr-se de novo sem duplicar: apaga o
-// gatilho antigo antes de criar o novo.
-function instalar() {
-  const form = FormApp.getActiveForm();
-  ScriptApp.getProjectTriggers()
-    .filter((g) => g.getHandlerFunction() === 'aoEnviar')
-    .forEach((g) => ScriptApp.deleteTrigger(g));
-  ScriptApp.newTrigger('aoEnviar').forForm(form).onFormSubmit().create();
 }
