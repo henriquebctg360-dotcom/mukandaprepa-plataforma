@@ -129,8 +129,8 @@ export default function Analytics() {
   //    pelos comprovativos.
   //
   //    `generate_lead` é o nome que a própria Google recomenda para isto, e
-  //    é o que se marca como evento-chave no Analytics. `formulario` diz qual
-  //    dos dois botões foi: o sem conta ou o que anexa o comprovativo.
+  //    é o que se marca como evento-chave no Analytics. (Até 15/12/2026
+  //    havia dois formulários e um parâmetro a dizer qual; hoje há um só.)
   //
   //    Um só ouvinte no documento, e não um em cada botão: apanha qualquer
   //    ligação para um formulário, onde quer que venha a ser posta, sem ter
@@ -143,18 +143,15 @@ export default function Analytics() {
       const a = e.target.closest?.('a[href]');
       if (!a || !/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(a.href)) return;
 
-      const formulario = /anexar/i.test(a.textContent) ? 'com_anexo' : 'sem_conta';
-
       // No Meta é a "Lead", o evento-padrão que os anúncios sabem optimizar.
       if (meta) {
         carregarMeta();
-        window.fbq?.('track', 'Lead', { content_name: formulario });
+        window.fbq?.('track', 'Lead');
       }
       if (!google) return;
 
       carregarGoogle();
       window.gtag?.('event', 'generate_lead', {
-        formulario,
         texto_botao: a.textContent.trim().slice(0, 60),
         page_path: window.location.pathname,
         // O formulário abre noutro separador, mas quem o abre com o botão do

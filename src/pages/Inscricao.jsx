@@ -16,10 +16,15 @@ const PAGAMENTO = {
   expressNota: 'Titular Mariana Baptista',
 };
 
-// Os dois formulários do Google. O primeiro não pede conta nenhuma; o
-// segundo anexa o comprovativo, e para isso o Google pede conta Google.
-const FORMULARIO_SEM_CONTA = 'https://forms.gle/Wpwri7SkHwJoHcWr9';
-const FORMULARIO_COM_ANEXO = 'https://forms.gle/52LcNsgevB7XroUX8';
+// Um formulário só, desde 15/12/2026, por decisão da direcção: dois botões
+// atrapalhavam. O comprovativo é opcional dentro dele — quem não o anexa
+// recebe um email com 48 horas para o fazer (o script está em
+// docs/apps-script-inscricao.js). Por ter um campo de anexo, o Google pede
+// a conta Google a toda a gente; a página di-lo antes do clique.
+//
+// É o endereço de resposta formado a partir do ID do formulário: o Google
+// encaminha-o para o formulário publicado.
+const FORMULARIO = 'https://docs.google.com/forms/d/1CgOJHA49NHtSamXAp9Q4VnLU3P2k6_yekCA3C71c81Y/viewform';
 
 // 10 de Janeiro de 2027, 21h de Angola (UTC+1).
 const PRIMEIRA_AULA = new Date('2027-01-10T21:00:00+01:00');
@@ -165,7 +170,7 @@ export default function Inscricao() {
             <div className="insc-passo__corpo">
               <p className="rf-apoio">
                 Feita a transferência, preenches o formulário de inscrição — é onde
-                nos deixas os teus dados e nos fazes chegar o comprovativo.
+                nos deixas os teus dados e anexas o comprovativo.
               </p>
               <p className="insc-aviso">
                 <b>Cada inscrição é para uma cadeira.</b> Se queres reforço em duas
@@ -176,33 +181,36 @@ export default function Inscricao() {
               <ul className="insc-lista">
                 <li>
                   O <b>comprovativo da transferência</b> — o PDF do banco ou uma
-                  fotografia legível, anexado no formulário ou enviado pelo WhatsApp
+                  fotografia legível. Se não o tiveres à mão, podes enviar o
+                  formulário sem ele e fazê-lo chegar depois, <b>até 48 horas</b>
                 </li>
                 <li>Nome completo, email e número de WhatsApp</li>
                 <li>Universidade, curso e <b>a cadeira</b> em que te inscreves</li>
               </ul>
 
               <div className="insc-accao">
-                <a className="btn btn-primary" href={FORMULARIO_SEM_CONTA} target="_blank" rel="noreferrer">
+                <a className="btn btn-primary" href={FORMULARIO} target="_blank" rel="noreferrer">
                   Inscrever-me
-                </a>
-                <a className="btn btn-outline" href={FORMULARIO_COM_ANEXO} target="_blank" rel="noreferrer">
-                  Inscrever-me e anexar o comprovativo
                 </a>
               </div>
 
               <p className="rf-mini">
-                O primeiro <b>não pede conta nenhuma</b>: inscreves-te e mandas o
-                comprovativo para o{' '}
-                <a href={CONTACTO.whatsappLink} target="_blank" rel="noreferrer">
-                  WhatsApp {CONTACTO.telefoneLegivel}
-                </a>. O segundo anexa o comprovativo ao próprio formulário, mas para
-                isso o Google <b>pede-te a conta Google</b> — é lá que o ficheiro
-                fica guardado.
+                O formulário abre em separador novo e pede-te para <b>entrares na
+                tua conta Google</b> — é o Google que o exige, porque o comprovativo
+                fica guardado no Drive.
               </p>
               <p className="rf-mini">
-                Os dois abrem em separador novo. Se fechares o formulário a meio,
-                perdes o que escreveste — são cinco minutos, faz de uma vez.
+                <b>Com o comprovativo</b>, recebes um email a dizer que recebemos
+                tudo. Confirmamos o pagamento e mandamos-te o horário.
+              </p>
+              <p className="rf-mini">
+                <b>Sem o comprovativo</b>, a inscrição ainda não está feita. Recebes
+                um email com o que falta e tens <b>48 horas</b> para o anexar, pelo
+                link que vem no email, ou para o mandar pelo{' '}
+                <a href={CONTACTO.whatsappLink} target="_blank" rel="noreferrer">
+                  WhatsApp {CONTACTO.telefoneLegivel}
+                </a>
+                . Passado esse prazo, a inscrição deixa de contar.
               </p>
               <p className="rf-mini">
                 Os <Link to="/termos-reforco">Termos e a Política de Privacidade</Link>{' '}
