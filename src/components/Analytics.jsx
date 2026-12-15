@@ -21,7 +21,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { EVENTO_META } from '../config/seo';
-import { GA_ID, EVENTO_CONSENTIMENTO, podeMedir } from '../config/analytics';
+import { GA_ID, META_PIXEL_ID, EVENTO_CONSENTIMENTO, podeMedir, podeMedirMeta } from '../config/analytics';
 
 // Rede de segurança: se por alguma razão o aviso do título não chegar, a
 // visita é contada na mesma passado este tempo, com o título que houver.
@@ -47,6 +47,38 @@ function carregarGoogle() {
   window.gtag('config', GA_ID, { send_page_view: false });
 }
 
+// O Meta Pixel, com o mesmo cuidado: só depois do "sim", e uma vez só.
+// É o código de base que a Meta dá, reescrito para se ler.
+function carregarMeta() {
+  if (window.fbq) return;
+
+  const fbq = function fbq() {
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
+  };
+  window.fbq = fbq;
+  if (!window._fbq) window._fbq = fbq;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+  // Por omissão o pixel conta uma visita sozinho sempre que o endereço muda
+  // sem recarregar — que é o que este site faz a cada página. Como somos
+  // nós a contar, com o título certo, isso dava visitas a dobrar.
+  fbq.disablePushState = true;
+
+  const s = document.createElement('script');
+  s.id = 'meta-pixel';
+  s.async = true;
+  s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(s);
+
+  // Sem isto o pixel recolhe por sua conta o texto dos botões em que se
+  // carrega e outros dados da página. Fica só o que mandamos.
+  fbq('set', 'autoConfig', false, META_PIXEL_ID);
+  fbq('init', META_PIXEL_ID);
+}
+
 export default function Analytics() {
   const { pathname, search } = useLocation();
   // O que já foi enviado, para o aviso do título e a rede de segurança não
@@ -55,18 +87,26 @@ export default function Analytics() {
 
   useEffect(() => {
     const enviar = () => {
-      if (!podeMedir()) return;
+      const google = podeMedir();
+      const meta = podeMedirMeta();
+      if (!google && !meta) return;
 
       const marca = `${pathname}${search}|${document.title}`;
       if (marca === ultimoEnvio.current) return;
       ultimoEnvio.current = marca;
 
-      carregarGoogle();
-      window.gtag?.('event', 'page_view', {
-        page_path: pathname + search,
-        page_title: document.title,
-        page_location: window.location.href,
-      });
+      if (google) {
+        carregarGoogle();
+        window.gtag?.('event', 'page_view', {
+          page_path: pathname + search,
+          page_title: document.title,
+          page_location: window.location.href,
+        });
+      }
+      if (meta) {
+        carregarMeta();
+        window.fbq?.('track', 'PageView');
+      }
     };
 
     const aPrazo = setTimeout(enviar, ESPERA_MAXIMA);
@@ -97,13 +137,24 @@ export default function Analytics() {
   //    de lembrar de a marcar.
   useEffect(() => {
     const aoClicar = (e) => {
-      if (!podeMedir()) return;
+      const google = podeMedir();
+      const meta = podeMedirMeta();
+      if (!google && !meta) return;
       const a = e.target.closest?.('a[href]');
       if (!a || !/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(a.href)) return;
 
+      const formulario = /anexar/i.test(a.textContent) ? 'com_anexo' : 'sem_conta';
+
+      // No Meta é a "Lead", o evento-padrão que os anúncios sabem optimizar.
+      if (meta) {
+        carregarMeta();
+        window.fbq?.('track', 'Lead', { content_name: formulario });
+      }
+      if (!google) return;
+
       carregarGoogle();
       window.gtag?.('event', 'generate_lead', {
-        formulario: /anexar/i.test(a.textContent) ? 'com_anexo' : 'sem_conta',
+        formulario,
         texto_botao: a.textContent.trim().slice(0, 60),
         page_path: window.location.pathname,
         // O formulário abre noutro separador, mas quem o abre com o botão do

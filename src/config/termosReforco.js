@@ -10,7 +10,7 @@
 // '- ' faz lista, **assim** é negrito e [[assim]] marca um ponto que
 // ainda depende de uma decisão por tomar.
 
-export const VERSAO = 'Versão 1.2 · 8 de Dezembro de 2026 · em vigor desde 14 de Dezembro de 2026';
+export const VERSAO = 'Versão 1.3 · 15 de Dezembro de 2026';
 
 // As três coisas que uma pessoa precisa de saber sem ler 25 pontos.
 export const PONTOS_CHAVE = [
@@ -245,6 +245,11 @@ export const SECCOES = [
             'Fora de Angola'
           ],
           [
+            'Meta (Facebook e Instagram), pelo Meta Pixel',
+            'Que páginas do site visitas e se carregas em «Inscrever-me», só se aceitares os cookies',
+            'Fora de Angola'
+          ],
+          [
             'Quem aloja o site',
             'Registos técnicos de acesso',
             'Fora de Angola'
@@ -332,11 +337,11 @@ export const SECCOES = [
   },
   {
     'n': '23',
-    'titulo': 'Cookies e medição de visitas',
+    'titulo': 'Cookies, medição de visitas e anúncios',
     'blocos': [
-      'O site mede as visitas com o Google Analytics, mas **só depois de dizeres que sim** no aviso que aparece na primeira visita. Enquanto não disseres, o navegador não chega sequer a contactar os servidores da Google.',
+      'O site mede as visitas com o Google Analytics, e os nossos anúncios no Facebook e no Instagram com o Meta Pixel, mas **só depois de dizeres que sim** no aviso que aparece na primeira visita. Enquanto não disseres, o navegador não contacta os servidores da Google nem da Meta.',
       'A tua escolha fica guardada no teu próprio navegador. Podes mudá-la apagando os dados do site.',
-      'O que o Analytics nos diz é quantas pessoas entram, que páginas lêem e de onde vêm. Não nos diz quem tu és.'
+      'O Analytics diz-nos quantas pessoas entram, que páginas lêem e de onde vêm. O Pixel diz-nos se quem chegou por um anúncio carregou em «Inscrever-me». Nenhum dos dois nos diz quem tu és, mas a Meta pode associar estes dados à tua conta do Facebook ou do Instagram, segundo as regras dela.'
     ],
     'parteSeguinte': null
   },

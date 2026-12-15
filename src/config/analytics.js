@@ -15,6 +15,15 @@
 // Propriedade “MUKANDA PREPA”, fluxo “mukandaprepa” → https://www.mukandaprepa.com
 export const GA_ID = 'G-KFDX162BCV';
 
+// ── Meta Pixel ─────────────────────────────────────────────────────────────
+// Conjunto de dados "Mukanda Prepa - Pixel", dado pelo Henrique a 15 Dez
+// 2026, para medir os anúncios no Facebook e no Instagram. Como o GA_ID,
+// não é segredo: identifica o pixel, não dá acesso à conta.
+//
+// Fica debaixo do mesmo "Aceitar" que o Analytics: o aviso de cookies diz
+// que há publicidade, e quem recusa não carrega nada de nenhum dos dois.
+export const META_PIXEL_ID = '4550844798565301';
+
 // ── Consentimento ──────────────────────────────────────────────────────────
 // O Analytics guarda cookies no computador de quem visita, por isso só entra
 // depois de a pessoa dizer que sim. Enquanto não disser, não se carrega uma
@@ -23,7 +32,10 @@ export const GA_ID = 'G-KFDX162BCV';
 //
 // A escolha fica no navegador da própria pessoa, em localStorage. Não é uma
 // definição do site: cada visitante tem a sua, e muda-a quando quiser.
-export const CHAVE_CONSENTIMENTO = 'mukandaprepa:cookies';
+// Mudou a 15 Dez 2026, quando entrou o Meta Pixel: quem tinha aceitado só
+// a contagem de visitas não aceitou os anúncios, e tem de voltar a ver o
+// aviso. Com a chave nova, a resposta antiga deixa de contar.
+export const CHAVE_CONSENTIMENTO = 'mukandaprepa:cookies-2';
 
 // O aviso de cookies e o Analytics vivem em sítios diferentes da árvore de
 // componentes e não se conhecem. Quando a pessoa aceita, o aviso dispara
@@ -64,5 +76,9 @@ export function guardarConsentimento(valor) {
   window.dispatchEvent(new Event(EVENTO_CONSENTIMENTO));
 }
 
-// O Analytics só entra se houver identificador E consentimento.
+// Cada um só entra se houver identificador E consentimento.
 export const podeMedir = () => Boolean(GA_ID) && lerConsentimento() === 'sim';
+export const podeMedirMeta = () => Boolean(META_PIXEL_ID) && lerConsentimento() === 'sim';
+
+// Há alguma coisa a pedir autorização? Se não, o aviso nem aparece.
+export const haMedicao = Boolean(GA_ID || META_PIXEL_ID);
