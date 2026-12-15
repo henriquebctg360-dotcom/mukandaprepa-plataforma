@@ -1,7 +1,7 @@
 // Carrega o Google Analytics, e só depois de haver autorização (ESP-39).
 //
 // Não é um componente que se veja: não desenha nada. Vive no topo da
-// aplicação a fazer três coisas.
+// aplicação a fazer quatro coisas.
 //
 // 1. CARREGAR, UMA VEZ SÓ. O código da Google só é pedido quando há
 //    identificador configurado e a pessoa disse que sim. Sem isso, o
@@ -81,6 +81,40 @@ export default function Analytics() {
       window.removeEventListener(EVENTO_CONSENTIMENTO, enviar);
     };
   }, [pathname, search]);
+
+  // 4. CONTAR QUEM SAI PARA O FORMULÁRIO DE INSCRIÇÃO. A inscrição acaba no
+  //    Google Forms, fora do site, e aí não se mede nada; o último passo que
+  //    se vê daqui é o clique. Por isso isto conta a intenção, não a
+  //    inscrição feita — essa só se sabe pelas respostas do formulário e
+  //    pelos comprovativos.
+  //
+  //    `generate_lead` é o nome que a própria Google recomenda para isto, e
+  //    é o que se marca como evento-chave no Analytics. `formulario` diz qual
+  //    dos dois botões foi: o sem conta ou o que anexa o comprovativo.
+  //
+  //    Um só ouvinte no documento, e não um em cada botão: apanha qualquer
+  //    ligação para um formulário, onde quer que venha a ser posta, sem ter
+  //    de lembrar de a marcar.
+  useEffect(() => {
+    const aoClicar = (e) => {
+      if (!podeMedir()) return;
+      const a = e.target.closest?.('a[href]');
+      if (!a || !/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(a.href)) return;
+
+      carregarGoogle();
+      window.gtag?.('event', 'generate_lead', {
+        formulario: /anexar/i.test(a.textContent) ? 'com_anexo' : 'sem_conta',
+        texto_botao: a.textContent.trim().slice(0, 60),
+        page_path: window.location.pathname,
+        // O formulário abre noutro separador, mas quem o abre com o botão do
+        // meio ou no telemóvel pode deixar esta página logo a seguir: o
+        // beacon garante que o envio não se perde.
+        transport_type: 'beacon',
+      });
+    };
+    document.addEventListener('click', aoClicar, true);
+    return () => document.removeEventListener('click', aoClicar, true);
+  }, []);
 
   return null;
 }
