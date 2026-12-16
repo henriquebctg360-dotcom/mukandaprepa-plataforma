@@ -51,6 +51,13 @@ Nada está escrito dentro das páginas. Para publicar ou corrigir, editam-se est
 | `src/config/ligacoes.js` | Para onde cada página manda a seguir, no bloco "Continua por aqui" |
 | `src/config/seo.js` | Título e descrição de cada página. O `vite.config.js` lê daqui o título do `index.html` e os dados estruturados — não se escreve nada disso à mão |
 | `src/config/analytics.js` | Identificador do Google Analytics (`G-XXXXXXXXXX`) e consentimento |
+| `src/config/reforco.js` | Reforço Universitário: cadeiras, tutores, exercícios resolvidos e perguntas |
+
+**De onde vêm os materiais dos tutores do Reforço.** Não estão no repositório: só entram as imagens já reduzidas, em `public/`. Os originais ficam em `DOCUMENTOS RECENTES/Projetos/Reforço Universitário/`, uma pasta por tutor:
+
+| Tutor | Pasta | O que se usou |
+|---|---|---|
+| Marcelino Sanana (Cálculo I) | `Desafios-Marcelino-Sanana/` | `Fotos/marcelino-fundo-neutro.jpg` → `reforco-tutor-marcelino.webp`; `Desafio-11/03-Correcao/` → `reforco-resolucao-11-1…5.webp` e `reforco-exercicio-matematica-11.webp` |
 
 O texto longo das notícias e dos artigos usa marcas simples, tratadas por `src/components/TextoRico.jsx`: `## ` subtítulo, `- ` lista, `1. ` passos numerados, `> ` destaque. Endereços e e-mails viram ligações sozinhos.
 

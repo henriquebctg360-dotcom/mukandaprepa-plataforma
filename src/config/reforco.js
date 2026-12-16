@@ -19,10 +19,13 @@
 // em TUTORES, e a página trata do resto (a frase do número, os cartões e
 // a busca ajustam-se sozinhos).
 //
-// As que saíram, para voltarem a entrar: Análise Matemática II, Cálculo I,
-// Cálculo II, Contabilidade Geral II, Física e Biologia.
+// As que saíram, para voltarem a entrar: Análise Matemática II, Cálculo II,
+// Contabilidade Geral II, Física e Biologia.
+//
+// 16/12/2026: volta Cálculo I, com o Marcelino Sanana.
 export const CADEIRAS_OFERTA = [
   'Análise Matemática I',
+  'Cálculo I',
   'Contabilidade Geral I',
   'Química',
 ];
@@ -30,7 +33,7 @@ export const CADEIRAS_OFERTA = [
 // As que aparecem em cartão, antes da busca. Hoje são todas — e enquanto
 // forem todas, a página esconde a busca, que não teria onde procurar.
 export const DESTAQUE = [
-  'Análise Matemática I', 'Contabilidade Geral I', 'Química',
+  'Análise Matemática I', 'Cálculo I', 'Contabilidade Geral I', 'Química',
 ];
 
 // ── Os tutores ───────────────────────────────────────────────────────────
@@ -38,7 +41,7 @@ export const DESTAQUE = [
 // não docentes universitários. Nunca lhes chamar "professores".
 //
 // Um tutor sem cadeira fica de fora das listas: o `cadeira` vazio é o que
-// faz o filtro. Marcelino Sanana está aqui à espera de cadeira e de foto.
+// faz o filtro.
 export const TUTORES = [
   {
     nome: 'Roberto Costa',
@@ -58,7 +61,15 @@ export const TUTORES = [
     quem: 'Técnico Superior de Agronomia pelo ISPOCA · Educador de Química há 5 anos',
     foto: '/reforco-tutor-cornelio.webp',
   },
-  { nome: 'Marcelino Sanana', cadeira: '', quem: '', foto: '' },
+  {
+    // Entrou a 16/12/2026; autorizou à parte a publicação do nome e da foto.
+    // Os materiais dele dizem "Professor de Matemática e Física" e "ISPITEC":
+    // aqui fica como os outros — o que estuda e onde — e com a sigla certa.
+    nome: 'Marcelino Sanana',
+    cadeira: 'Cálculo I',
+    quem: 'Estudante do 2.º ano de Engenharia Electrotécnica · ISPTEC',
+    foto: '/reforco-tutor-marcelino.webp',
+  },
 ];
 
 // Cada cadeira com os tutores que lhe pertencem.
@@ -119,9 +130,17 @@ export const RESOLUCOES = {
       '92,58 % de ⁷Li (7,016 u). Qual é a massa atómica relativa do lítio?',
     slides: 5,
   },
+  '11': {
+    cadeira: 'Análise Matemática I',
+    assunto: 'Integrais',
+    desafio: 'Desafio n.º 11',
+    tutor: 'Marcelino Sanana',
+    enunciado: 'Qual é a primitiva de x(x + 1)(x + 2)?',
+    slides: 5,
+  },
 };
 
-// ── Os três exercícios que a página mostra ───────────────────────────────
+// ── Os exercícios que a página mostra ────────────────────────────────────
 export const EXERCICIOS = [
   {
     tipo: 'video',
@@ -157,6 +176,20 @@ export const EXERCICIOS = [
     descricao: 'Quatro a seis slides com o enunciado, os passos e uma dica.',
     quem: 'Cornélio Catuca, Técnico Superior de Agronomia pelo ISPOCA',
     data: 'Seg 21/12',
+  },
+  {
+    // O exercício é de Análise Matemática I, embora o Marcelino dê Cálculo I:
+    // é o desafio que ele resolveu para o Instagram (pasta
+    // Desafios-Marcelino-Sanana, Desafio-11).
+    tipo: 'slides',
+    resolucao: '11',
+    capa: '/reforco-exercicio-matematica-11.webp',
+    capaAlt: 'Primeiro slide do exercício de Análise Matemática I: «Vamos resolver juntos?», com a primitiva de x(x + 1)(x + 2)',
+    etiqueta: 'Carrossel',
+    cadeira: 'Análise Matemática I',
+    assunto: 'Integrais',
+    descricao: 'Quatro a seis slides com o enunciado, os passos e uma dica.',
+    quem: 'Marcelino Sanana, estudante de Engenharia Electrotécnica no ISPTEC',
   },
 ];
 

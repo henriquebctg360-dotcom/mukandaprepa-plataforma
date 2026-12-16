@@ -260,7 +260,7 @@ export default function ReforcoUniversitario() {
                   <button type="button" className="rf-exe__link" onClick={abrir}>
                     {e.tipo === 'video' ? 'Ver o vídeo da resolução →' : 'Ver a resolução →'}
                   </button>
-                  <p className="rf-mini">{e.data}</p>
+                  {e.data && <p className="rf-mini">{e.data}</p>}
                 </article>
               );
             })}

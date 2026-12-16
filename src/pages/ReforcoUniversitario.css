@@ -245,7 +245,8 @@
 .rf-uni__icone { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
 /* ── Os exercícios ────────────────────────────────────────────────────── */
-.rf-exercicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* Quatro desde 16/12/2026: em três colunas o quarto ficava sozinho. */
+.rf-exercicios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 
 .rf-exe {
   border: 1px solid var(--color-border);
