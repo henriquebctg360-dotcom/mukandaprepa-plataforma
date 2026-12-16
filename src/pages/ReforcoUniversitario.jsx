@@ -102,7 +102,7 @@ export default function ReforcoUniversitario() {
       </section>
 
       {/* ── As cadeiras ───────────────────────────────────────────────── */}
-      <section className="rf-sec">
+      <section className="rf-sec" id="cadeiras">
         <div className="container">
           <div className="rf-cabeca">
             <span className="rf-etq">Cadeiras</span>

@@ -90,6 +90,9 @@
 }
 
 /* ── As cadeiras ──────────────────────────────────────────────────────── */
+/* Quem chega por /reforco-universitario#cadeiras não pode ficar com o
+   título escondido debaixo da navegação, que é fixa (72 px). */
+#cadeiras { scroll-margin-top: 72px; }
 .rf-destaque {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

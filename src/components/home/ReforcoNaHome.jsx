@@ -99,7 +99,9 @@ export function TutoresHome() {
         </div>
 
         <p className="rh-depois">
-          <Link to="/reforco-universitario" className="btn btn-outline">
+          {/* Para a secção das cadeiras, onde está cada tutor — e não para o
+              topo da página, que obrigava a procurar. */}
+          <Link to="/reforco-universitario#cadeiras" className="btn btn-outline">
             Ver todas as cadeiras e tutores
           </Link>
         </p>
