@@ -59,6 +59,8 @@ Nada está escrito dentro das páginas. Para publicar ou corrigir, editam-se est
 |---|---|---|
 | Marcelino Sanana (Cálculo I) | `Desafios-Marcelino-Sanana/` | `Fotos/marcelino-fundo-neutro.jpg` → `reforco-tutor-marcelino.webp`; `Desafio-11/03-Correcao/` → `reforco-resolucao-11-1…5.webp` e `reforco-exercicio-matematica-11.webp` |
 
+**Descrição do Marcelino Sanana** (corrigida a 16/12/2026): «Estudante do 2.º ano de Engenharia Electrotécnica · ISPTEC». Os materiais dele diziam «Professor de Matemática e Física · 2.º ano de Eng. Electrotécnica no ISPITEC». A correcção está em `05-Modelo/desafio-11.json` e `desafio-12.json`, e a capa da resolução e a publicação dos Desafios 11 e 12 foram geradas de novo. As outras peças não têm a descrição e ficaram como estavam. Se ele fizer novos desafios, usar esta descrição.
+
 O texto longo das notícias e dos artigos usa marcas simples, tratadas por `src/components/TextoRico.jsx`: `## ` subtítulo, `- ` lista, `1. ` passos numerados, `> ` destaque. Endereços e e-mails viram ligações sozinhos.
 
 **Cada página tem o seu HTML.** A compilação gera um ficheiro por página, com o título, a descrição, a canónica e as etiquetas de partilha próprias (ESP-46, no `vite.config.js`). Uma página nova entra sozinha se estiver no `seo.js` ou nas notícias — mas **também tem de ser acrescentada ao sitemap**.
