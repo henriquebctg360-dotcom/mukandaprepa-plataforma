@@ -10,7 +10,7 @@
 // '- ' faz lista, **assim** é negrito e [[assim]] marca um ponto que
 // ainda depende de uma decisão por tomar.
 
-export const VERSAO = 'Versão 1.5 · 16 de Dezembro de 2026';
+export const VERSAO = 'Versão 1.6 · 16 de Dezembro de 2026';
 
 // As três coisas que uma pessoa precisa de saber sem ler 25 pontos.
 export const PONTOS_CHAVE = [
@@ -287,7 +287,7 @@ export const SECCOES = [
         'linhas': [
           [
             'Dados da inscrição (nome, email, WhatsApp, curso, cadeiras)',
-            'Até ao fim da edição e mais 12 meses'
+            'Até 31 de Janeiro de 2027, quando fecham as inscrições. Depois são apagados'
           ],
           [
             'Comprovativo e registo do pagamento',
