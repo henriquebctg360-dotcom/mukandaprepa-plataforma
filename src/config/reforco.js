@@ -112,6 +112,17 @@ export { REDES } from './contactos';
 // A chave tem de ser a do desafio que está na capa do cartão. Já houve um
 // cartão a anunciar o Desafio 4 e a abrir os slides do Desafio 2.
 export const RESOLUCOES = {
+  '06': {
+    cadeira: 'Contabilidade Geral I',
+    assunto: 'Compras',
+    desafio: 'Desafio n.º 6',
+    tutor: 'Roberto Costa',
+    enunciado:
+      'A EASY, Lda comprou mercadorias por 200.000 Kz + IVA 14 %, com 2 % de ' +
+      'desconto comercial e 1 % de desconto financeiro por pagar no momento. ' +
+      'Quanto saiu do banco?',
+    slides: 6,
+  },
   '04': {
     cadeira: 'Análise Matemática I',
     assunto: 'Funções',
@@ -143,15 +154,17 @@ export const RESOLUCOES = {
 // ── Os exercícios que a página mostra ────────────────────────────────────
 export const EXERCICIOS = [
   {
-    tipo: 'video',
-    capa: '/reforco-exercicio-video-capa.webp',
-    capaAlt: 'Capa do desafio n.º 1, de Análise Matemática I: qual é a derivada de f(x) = x² ln x, com quatro opções de resposta, pelo tutor Henrique Catraio',
-    etiqueta: 'Vídeo · 1 min 45 s',
-    cadeira: 'Análise Matemática I',
-    assunto: 'Derivadas',
-    descricao: 'O tutor resolve o desafio n.º 1 passo a passo e dá a resposta final.',
-    quem: 'Henrique Catraio',
-    data: 'Qui 17/12',
+    // 17/12/2026: entrou no lugar do vídeo do Desafio 1 (Henrique Catraio).
+    // Slides de Desafios 06-07 · Roberto Costa, Desafio-06/03-Correcao.
+    tipo: 'slides',
+    resolucao: '06',
+    capa: '/reforco-exercicio-contabilidade.webp',
+    capaAlt: 'Primeiro slide do exercício de Contabilidade Geral: «Vamos resolver juntos?», com a compra de mercadorias por 200 000 Kz mais IVA de 14 % e a pergunta «Quanto saiu do banco?»',
+    etiqueta: 'Carrossel',
+    cadeira: 'Contabilidade Geral I',
+    assunto: 'Compras',
+    descricao: 'Quatro a seis slides com o enunciado, os passos e uma dica.',
+    quem: 'Roberto Costa, estudante de Contabilidade e Finanças no ISAF',
   },
   {
     tipo: 'slides',
