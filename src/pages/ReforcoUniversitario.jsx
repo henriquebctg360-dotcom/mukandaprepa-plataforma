@@ -289,7 +289,7 @@ export default function ReforcoUniversitario() {
             poster="/reforco-video-1-capa.webp"
             width="1280"
             height="720"
-            aria-label="Como funciona o Reforço Universitário, um minuto e meio"
+            aria-label="Como funciona o Reforço Universitário, pouco mais de um minuto"
           >
             <source src="/videos/reforco-como-funciona.mp4" type="video/mp4" />
             O teu navegador não mostra vídeo.{' '}
